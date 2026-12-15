@@ -155,6 +155,48 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1rem;padding:12px;bo
 .aibar{height:22px;background:#efe5d4;border-radius:11px;overflow:hidden;margin:14px 0}
 .aibar div{height:100%;width:0;background:linear-gradient(90deg,#7a2e8e,#d9480f);transition:width .2s}
 .credits{font-size:.72rem;color:var(--soft);margin:18px 4px 0;line-height:1.4}
+.neckwrap{background:#fffaf0;border:2px solid var(--line);border-radius:18px;padding:6px;margin:0 0 12px;position:sticky;top:0;z-index:2}
+.neckwrap svg{display:block;width:100%;height:auto}
+#p-sheet .sheet{gap:5px}
+#p-sheet .tile{min-width:0;padding:2px 6px;border-radius:7px;border-width:2px}
+#p-sheet .tile .n{font-size:.72rem;line-height:1.15}
+#p-sheet .tile .t{font-size:.45rem}
+#p-sheet .tile.cur{transform:scale(1.15)}
+.tabs{align-items:center}
+.tabplay{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.tabplay button{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;padding:0}
+@media (min-width:901px){
+  body.inres header{padding:6px 18px}
+  body.inres header h1{font-size:1.25rem}
+  body.inres header h1 small{display:none}
+  body.inres .hbtn{padding:6px 12px;font-size:.8rem}
+  body.inres main{padding-top:10px;padding-bottom:10px}
+  #results .card.tight{padding:8px 14px;margin-bottom:8px}
+  #results #resTitle{font-size:1.15rem}
+  #results .info{font-size:.85rem}
+  #results .mid{padding:7px 11px;font-size:.78rem}
+  #results .play{width:50px;height:50px;font-size:1.3rem}
+  #results .seg button{padding:7px 11px;font-size:.8rem}
+  #results .ctl{padding:4px 8px}
+  #results .ctl .lbl{font-size:.78rem}
+  #results .pm{width:36px;height:36px;font-size:1.15rem}
+  #results .ctl .v{font-size:1rem}
+  #results .row{gap:8px}
+  #results .row[style*="margin-top:10px"]{margin-top:6px!important}
+  #stemRow,#srcRow{display:inline-flex!important;margin-right:14px}
+  #stemRow.hidden,#srcRow.hidden{display:none!important}
+  #results .lbl{font-size:.8rem}
+  #results .tabs button{padding:7px 12px;font-size:.82rem}
+  .tabplay button{width:44px;height:44px;font-size:1.2rem}
+  #results .leftcol{padding:10px}
+  #results .leftcol .nowchord{min-height:110px;padding:10px 14px}
+  #results .leftcol .nowchord .nm{font-size:3rem}
+  #results .nextbox{font-size:.9rem}
+  #results .panel{overflow-y:auto}
+}
+.syncctl{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;color:var(--soft)}
+.syncctl button{background:#efe5d4;padding:6px 8px;font-size:.85rem;border-radius:10px}
+.syncctl+.tabplay{margin-left:8px}
 @media (max-width:900px){ .work{grid-template-columns:1fr} .leftcol{position:static} .panel{max-height:none} }
 @media print{ .work{display:block} .panel{display:block!important;max-height:none;overflow:visible} .lline.cur{background:none;box-shadow:none} }
 @media (max-width:700px){ .now{grid-template-columns:1fr} .nowchord .nm{font-size:4rem} }
@@ -202,7 +244,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </head>
 <body>
 <header>
-  <h1 data-en="🎸 Chords <small>Give me a song — I find the guitar chords for you · <b>Version 26/10/2026 08:00</b></small>">🎸 Συγχορδίες <small>Βάλε ένα τραγούδι — σου βγάζω τις συγχορδίες για την κιθάρα · <b>Έκδοση 26/10/2026 08:00</b></small></h1>
+  <h1 data-en="🎸 Chords <small>Give me a song — I find the guitar chords for you · <b>Version 15/12/2026 15:30</b></small>">🎸 Συγχορδίες <small>Βάλε ένα τραγούδι — σου βγάζω τις συγχορδίες για την κιθάρα · <b>Έκδοση 15/12/2026 15:30</b></small></h1>
   <button class="hbtn" id="fsDown" title="Μικρότερα γράμματα" data-en-title="Smaller letters">A−</button>
   <button class="hbtn" id="fsUp" title="Μεγαλύτερα γράμματα" data-en-title="Bigger letters">A+</button>
   <button class="hbtn" id="homeBtn" data-en="🏠 Home">🏠 Αρχή</button>
@@ -250,6 +292,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </details>
   </div>
   <div id="toast" class="toast hidden"></div>
+  <div class="card tight hidden" id="offCard">
+    <div class="row" style="justify-content:space-between">
+      <div id="offTxt" style="flex:1;min-width:240px"></div>
+      <button class="mid" id="offBtn" data-en="⬇️ Download everything">⬇️ Κατέβασέ τα όλα</button>
+    </div>
+    <div class="aibar hidden" id="offBar"><div></div></div>
+  </div>
   <p class="credits" data-en="The chords are found by artificial intelligence: the BTC model (Park et al., 2019) and the Spleeter voice separation (Deezer). Everything runs on your own computer — the song is not sent anywhere.">Τις συγχορδίες τις βρίσκει τεχνητή νοημοσύνη: το μοντέλο BTC (Park κ.ά., 2019) και ο διαχωρισμός φωνής Spleeter (Deezer). Όλα γίνονται μέσα στον δικό σου υπολογιστή — το τραγούδι δεν στέλνεται πουθενά.</p>
 </section>
 
@@ -340,6 +389,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="time" id="timeLbl">0:00 / 0:00</div>
       <div class="seg" id="speedSeg" title="Ταχύτητα" data-en-title="Speed"><button data-s="1" class="on">100%</button><button data-s="0.85">85%</button><button data-s="0.7">70%</button><button data-s="0.5">50%</button></div>
     </div>
+    <div class="row hidden" id="stemRow" style="margin-top:10px">
+      <span class="lbl" style="font-weight:700" data-en="🎧 Listen to:">🎧 Άκου:</span>
+      <div class="seg" id="stemSeg"><button data-k="mix" class="on" data-en="The whole song">Όλο το τραγούδι</button><button data-k="voice" data-en="🎤 Only the voice">🎤 Μόνο φωνή</button><button data-k="inst" data-en="🎸 Without the voice">🎸 Χωρίς φωνή</button></div>
+      <span id="stemMsg" class="muted" style="font-size:.85rem"></span>
+    </div>
+    <div class="row hidden" id="srcRow" style="margin-top:10px">
+      <span class="lbl" style="font-weight:700" data-en="🎼 Find the chords from:">🎼 Συγχορδίες από:</span>
+      <div class="seg" id="srcSeg"><button data-k="mix" class="on" data-en="The whole song">Όλο το τραγούδι</button><button data-k="inst" data-en="🎸 Only the instruments">🎸 Μόνο τα όργανα</button></div>
+      <span id="srcMsg" class="muted" style="font-size:.85rem"></span>
+    </div>
     <div id="noAudio" class="muted hidden" style="font-size:.85rem" data-en="The sound is not kept in «My songs» — you only see chords and lyrics. To play along, load the song again.">Ο ήχος δεν κρατιέται στα «Τραγούδια μου» — βλέπεις μόνο συγχορδίες και στίχους. Για να παίξεις μαζί, ξαναβάλε το τραγούδι.</div>
     <div class="row" style="margin-top:10px">
       <div class="ctl"><span class="lbl" data-en="Capo">Καποτάστο</span><button class="pm" id="capoM">−</button><span class="v" id="capoV">0</span><button class="pm" id="capoP">+</button></div>
@@ -362,6 +421,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <button data-t="sheet" data-en="🎵 Chords">🎵 Συγχορδίες</button>
         <button data-t="diags" data-en="✋ Fingers">✋ Δάχτυλα</button>
         <button data-t="mel" data-en="🎼 Solo notes">🎼 Νότες σόλο</button>
+        <span class="syncctl" title="Αν οι συγχορδίες αλλάζουν αργά ή νωρίς σε σχέση με τη μουσική, διόρθωσέ το εδώ"><button id="syncM" title="Νωρίτερα">⏪</button><span id="syncV">0.0</span><button id="syncP" title="Αργότερα">⏩</button></span><span class="tabplay"><button id="tabPlay" title="Παίξε / Παύση" data-en-title="Play / Pause">▶</button><span id="tabTime">0:00</span></span>
       </div>
       <div class="panel" id="p-lyr"><div id="lyrBox"></div></div>
       <div class="panel hidden" id="p-sheet">
@@ -1386,7 +1446,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   // ---------- labels ----------
   var QUAL = ['min', 'maj', 'dim', 'aug', 'min6', 'maj6', 'min7', 'minmaj7', 'maj7', '7', 'dim7', 'hdim7', 'sus2', 'sus4'];
   // BTC quality -> our chord types (shapes we can draw) and major/minor family
-  var TO_TYPE = { min: 'min', maj: 'maj', dim: 'dim', aug: 'aug', min6: 'min', maj6: 'maj', min7: 'm7', minmaj7: 'min', maj7: 'maj7', '7': '7', dim7: 'dim', hdim7: 'dim', sus2: 'sus2', sus4: 'sus4' };
+  var TO_TYPE = { min: 'min', maj: 'maj', dim: 'dim', aug: 'aug', min6: 'm6', maj6: '6', min7: 'm7', minmaj7: 'mM7', maj7: 'maj7', '7': '7', dim7: 'dim7', hdim7: 'm7b5', sus2: 'sus2', sus4: 'sus4' };
   var FAMILY = { min: 1, dim: 1, min6: 1, min7: 1, minmaj7: 1, dim7: 1, hdim7: 1 };
   function softmax(lg) {
     var mx = -Infinity, i, p = new Float64Array(lg.length), s = 0;
@@ -1420,7 +1480,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   'use strict';
   var CE = root.ChordEngine, BTC = root.BTC;
   var EPS = 1e-4;
-  var P = { stayBeat: 0.55, stayBar: 0.5, primBonus: 0.6, minShare: 0.035 };
+  var P = { stayBeat: 0.55, stayBar: 0.5, primBonus: 0.6, minShare: 0.035, stayHalf: 0.4, extBoost: 2.0, fullSplit: 2 };
+  var EXT = { '7': 1, maj7: 1, m7: 1, '6': 1, m6: 1, dim7: 1, m7b5: 1, mM7: 1, sus2: 1, sus4: 1, aug: 1, dim: 1 };
 
   // beat grid -> list of [startTime, endTime]
   function beatGrid(beats, dur) {
@@ -1477,7 +1538,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   (function () {
     for (var r = 0; r < 12; r++) { MM_LABELS.push({ root: r, type: 'maj' }); MM_LABELS.push({ root: r, type: 'min' }); }
     MM_LABELS.push(null);
-    var types = ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug', 'sus4', 'sus2'];
+    var types = ['maj', 'min', '7', 'maj7', 'm7', '6', 'm6', 'dim', 'dim7', 'm7b5', 'mM7', 'aug', 'sus4', 'sus2'];
     for (r = 0; r < 12; r++) types.forEach(function (t) { FULL_LABELS.push({ root: r, type: t }); FULL_KEYS.push(r + ':' + t); });
     FULL_LABELS.push(null); FULL_KEYS.push('N');
   })();
@@ -1491,9 +1552,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var pathS = viterbi(emS, MM_LABELS.length, P.stayBeat);
     var simple = toSegments(beats, pathS, MM_LABELS);
     // full vocabulary on beats
-    var emF = blockScores(lp.full, FULL_KEYS, beats, function (p, k) { return p[k] || 0; });
-    var pathF = viterbi(emF, FULL_LABELS.length, P.stayBeat);
-    var full = toSegments(beats, pathF, FULL_LABELS);
+    // full: finer grid (half beats) and colour chords (7, maj7, 6 …) given a fair chance
+    var halves = [];
+    beats.forEach(function (b) { var n = P.fullSplit, d = (b[1] - b[0]) / n; for (var q = 0; q < n; q++) halves.push([b[0] + q * d, b[0] + (q + 1) * d]); });
+    var emF = blockScores(lp.full, FULL_KEYS, halves, function (p, k) {
+      var v = p[k] || 0; if (EXT[k.split(':')[1]]) v *= P.extBoost; return v;
+    });
+    var pathF = viterbi(emF, FULL_LABELS.length, P.stayHalf);
+    var full = toSegments(halves, pathF, FULL_LABELS);
     // basic: bars
     var basic = basicLevel(lp.mm, beats, pathS, simple, key);
     return { full: full, simple: simple, basic: basic, beatsUsed: beats, pathS: pathS, mm: lp.mm };
@@ -1780,7 +1846,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var L = stereo[0], R = stereo[1] || stereo[0], len = L.length;
     var nF = Math.floor(len / HOP) + 1, fft = makeFFT(N), win = new Float64Array(N), i;
     for (i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
-    var out = new Float32Array(len + N), wsum = new Float32Array(len + N);
+    var outV = [new Float32Array(len), new Float32Array(len)], outI = [new Float32Array(len), new Float32Array(len)], wsum = new Float32Array(len);
     var act = new Float32Array(nF), tot = new Float32Array(nF);
     var k0 = Math.floor(150 * N / SR), k1 = Math.floor(5000 * N / SR);
     var nChunks = Math.ceil(nF / CH), c = 0;
@@ -1804,34 +1870,35 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var feeds = { x: new root.ort.Tensor('float32', input, [2, 1, CH, BINS]) };
       var V;
       return sessV.run(feeds).then(function (r) { V = r.y.data; return sessA.run(feeds); }).then(function (r) {
-        var A = r.y.data, re2 = new Float64Array(N), im2 = new Float64Array(N);
+        var A = r.y.data, vr = new Float64Array(N), vi = new Float64Array(N), ir = new Float64Array(N), ii = new Float64Array(N);
         for (var f = f0; f < f1; f++) {
-          re2.fill(0); im2.fill(0);
-          var ve = 0, te = 0;
+          var ve = 0, te = 0, st = f * HOP - N / 2;
           for (var ch = 0; ch < 2; ch++) {
-            var sp = spec[ch * n + (f - f0)], o = (ch * CH + (f - f0)) * BINS;
-            for (var k = 0; k < BINS; k++) {
-              var v = V[o + k], a = A[o + k], m = (v * v + 1e-10) / (v * v + a * a + 2e-10);
-              var mr = sp[0][k] * m, mi = sp[1][k] * m;
-              re2[k] += mr / 2; im2[k] += mi / 2;
-              if (k >= k0 && k < k1) { ve += mr * mr + mi * mi; te += sp[0][k] * sp[0][k] + sp[1][k] * sp[1][k]; }
+            var sp = spec[ch * n + (f - f0)], o = (ch * CH + (f - f0)) * BINS, k;
+            vr.fill(0); vi.fill(0);
+            for (k = 0; k <= N / 2; k++) {
+              var m = 0;
+              if (k < BINS) { var v = V[o + k], a = A[o + k]; m = (v * v + 1e-10) / (v * v + a * a + 2e-10); }
+              vr[k] = sp[0][k] * m; vi[k] = sp[1][k] * m;
+              ir[k] = sp[0][k] - vr[k]; ii[k] = sp[1][k] - vi[k];
+              if (k >= k0 && k < k1) { ve += vr[k] * vr[k] + vi[k] * vi[k]; te += sp[0][k] * sp[0][k] + sp[1][k] * sp[1][k]; }
             }
+            for (k = 1; k < N / 2; k++) { vr[N - k] = vr[k]; vi[N - k] = -vi[k]; ir[N - k] = ir[k]; ii[N - k] = -ii[k]; }
+            fft(vr, vi, true); fft(ir, ii, true);
+            var ov = outV[ch], oi = outI[ch];
+            for (var j = 0; j < N; j++) { var p = st + j; if (p < 0 || p >= len) continue; ov[p] += vr[j] / N * win[j]; oi[p] += ir[j] / N * win[j]; if (ch === 0) wsum[p] += win[j] * win[j]; }
           }
           act[f] = ve; tot[f] = te;
-          // inverse STFT (mono voice), conjugate-symmetric spectrum
-          for (k = 1; k < N / 2; k++) { re2[N - k] = re2[k]; im2[N - k] = -im2[k]; }
-          fft(re2, im2, true);
-          var st = f * HOP - N / 2;
-          for (var j = 0; j < N; j++) { var p = st + j; if (p < 0 || p >= len) continue; out[p] += re2[j] / N * win[j]; wsum[p] += win[j] * win[j]; }
         }
         c++;
         if (onProgress) onProgress(c / nChunks);
         if (c < nChunks) return yieldFn().then(step);
-        for (i = 0; i < len; i++) if (wsum[i] > 1e-6) out[i] /= wsum[i];
-        // voice at 22050 Hz
-        var half = new Float32Array(len >> 1);
-        for (i = 0; i < half.length; i++) half[i] = 0.25 * (out[2 * i - 1] || 0) + 0.5 * out[2 * i] + 0.25 * (out[2 * i + 1] || 0);
-        // voice presence per frame: share of the voice in the 150–5000 Hz band, relative to the song's loud level
+        for (var q2 = 0; q2 < 2; q2++) for (i = 0; i < len; i++) if (wsum[i] > 1e-6) { outV[q2][i] /= wsum[i]; outI[q2][i] /= wsum[i]; }
+        function half(st2) {   // stereo 44100 -> mono 22050
+          var h = new Float32Array(len >> 1), a = st2[0], b2 = st2[1];
+          for (var i = 0; i < h.length; i++) { var j = 2 * i; h[i] = 0.125 * ((a[j - 1] || 0) + (b2[j - 1] || 0)) + 0.25 * (a[j] + b2[j]) + 0.125 * ((a[j + 1] || 0) + (b2[j + 1] || 0)); }
+          return h;
+        }
         var ratio = new Float32Array(nF), srt = [];
         for (f = 0; f < nF; f++) { ratio[f] = act[f] / (tot[f] + 1e-9); srt.push(act[f]); }
         srt.sort(function (a, b) { return a - b; });
@@ -1841,7 +1908,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         var sm = new Float32Array(nF), Wn = 4;
         for (f = 0; f < nF; f++) { var s = 0, cnt = 0; for (var q = f - Wn; q <= f + Wn; q++) if (q >= 0 && q < nF) { s += pres[q]; cnt++; } sm[f] = s / cnt; }
         return {
-          voice: half, sr: 22050,
+          voice: half(outV), inst: half(outI), sr: 22050, voiceSt: outV, instSt: outI,
           presence: sm, fps: SR / HOP,
           activity: function (a, b) {
             var fa = Math.max(0, Math.floor(a * SR / HOP)), fb = Math.min(nF - 1, Math.max(fa, Math.ceil(b * SR / HOP))), s = 0;
@@ -1871,7 +1938,7 @@ if(window.KLANG==='en'){
   b.onclick=function(){ try{ localStorage.setItem('ak-lang', window.KLANG==='en'?'el':'en'); }catch(e){} location.reload(); }; })();
 var CE = window.ChordEngine;
 var $ = function(s){ return document.querySelector(s); };
-function show(id){ ['home','listen','working','results'].forEach(function(s){ $('#'+s).classList.toggle('hidden', s!==id); }); var lb=$('#langBtn'); if(lb) lb.classList.toggle('hidden', id!=='home'); window.scrollTo(0,0); }
+function show(id){ ['home','listen','working','results'].forEach(function(s){ $('#'+s).classList.toggle('hidden', s!==id); }); document.body.classList.toggle('inres', id==='results'); if(id==='results') setTimeout(fitScreen, 0); var lb=$('#langBtn'); if(lb) lb.classList.toggle('hidden', id!=='home'); window.scrollTo(0,0); }
 function fmt(t){ t=Math.max(0,t||0); var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -1955,6 +2022,19 @@ function diagramSVG(ch, w){
   return s+'</svg>';
 }
 var EASY={}; Object.keys(OPEN).forEach(function(k){ EASY[k]=1; });
+(function(){
+  var T=CE.TYPES;
+  if(!T['6']) T['6']={iv:[0,4,7,9], w:[1,1,1,1], suf:'6', gr:LG('6','6'), pen:0.05};
+  if(!T.m6) T.m6={iv:[0,3,7,9], w:[1,1,1,1], suf:'m6', gr:LG('μινόρε 6','minor 6'), pen:0.05};
+  if(!T.dim7) T.dim7={iv:[0,3,6,9], w:[1,1,1,1], suf:'dim7', gr:LG('ελαττωμένη 7','diminished 7'), pen:0.05};
+  if(!T.m7b5) T.m7b5={iv:[0,3,6,10], w:[1,1,1,1], suf:'m7♭5', gr:LG('μισο-ελαττωμένη','half-diminished'), pen:0.05};
+  if(!T.mM7) T.mM7={iv:[0,3,7,11], w:[1,1,1,1], suf:'m(maj7)', gr:LG('μινόρε maj7','minor maj7'), pen:0.05};
+  MOV.E.s['6']=[0,2,2,1,2,0]; MOV.A.s['6']=[X,0,2,2,2,2];
+  MOV.E.s.m6=[0,2,2,0,2,0];  MOV.A.s.m6=[X,0,2,2,1,2];
+  MOV.A.s.dim7=[X,0,1,-1,1,-1];
+  MOV.A.s.m7b5=[X,0,1,0,1,X]; MOV.E.s.m7b5=[0,X,0,0,-1,X];
+  MOV.A.s.mM7=[X,0,2,1,1,0];
+})();
 
 // ---------- naming with capo/transpose ----------
 function flatsFor(shift){
@@ -1974,10 +2054,13 @@ function paintMode(){
     if(b.parentNode.id==='modeSeg2'){ b.disabled=!!miss; b.style.opacity=miss?.4:1; b.title=miss?LG('Αυτό το παλιό τραγούδι έχει μόνο ένα είδος. Ξαναβάλε το τραγούδι για να τα έχεις όλα.','This older song has only one kind. Load the song again to have them all.'):''; }
   });
 }
+var MINOR_T={min:1,m7:1,m6:1,dim:1,dim7:1,m7b5:1,mM7:1};
+function cleanSegs(sg){ var out=[]; (sg||[]).forEach(function(x){ var ch=x.chord?{root:x.chord.root, type:MINOR_T[x.chord.type]?'min':'maj'}:null, l=out[out.length-1];
+  if(l && CE.sameChord(l.chord,ch)) l.end=x.end; else out.push({start:x.start,end:x.end,chord:ch}); }); if(sg && sg.barLength) out.barLength=sg.barLength; return out; }
 function applyLevel(){
   var r=state.res; if(!r || !r.levels) return;
   var lv = r.levels[state.level] ? state.level : Object.keys(r.levels)[0];
-  r.segments = r.levels[lv]; r.level = lv;
+  r.segments = lv==='full' ? r.levels[lv] : cleanSegs(r.levels[lv]); r.level = lv;
 }
 function setMode(level){
   if(level===state.level) return;
@@ -1997,11 +2080,11 @@ function renderHist(){
     var b=document.createElement('button');
     var segsH = it.levels ? (it.levels.basic || it.levels.simple || it.levels.full) : it.segments;
     var chs=[]; segsH.forEach(function(s){ var n=CE.chordName(s.chord, it.flats); if(s.chord && chs.indexOf(n)<0 && chs.length<8) chs.push(n); });
-    b.innerHTML='🎵 <b>'+esc(it.title)+'</b> <span class="muted" style="font-size:.85rem">— '+esc(chs.join(' '))+' — '+new Date(it.date).toLocaleDateString('el-GR')+'</span>';
+    b.innerHTML=(it.audio?'🔊':'🎵')+' <b>'+esc(it.title)+'</b> <span class="muted" style="font-size:.85rem">— '+esc(chs.join(' '))+' — '+new Date(it.date).toLocaleDateString('el-GR')+'</span>';
     b.onclick=function(){
       var fresh=load('ak-hist',[]).filter(function(x){ return x.title===it.title; })[0]; if(fresh) it=fresh;
       if(!it.levels){ it.levels={}; it.levels[it.simple===false?'full':'simple']=it.segments; }
-      openResult(it, null, true);
+      openSaved(it);
     };
     var row=document.createElement('div'); row.className='hrow';
     var d=document.createElement('button'); d.className='delbtn'; d.textContent='🗑'; d.title=LG('Σβήσε αυτό το τραγούδι','Delete this song');
@@ -2009,6 +2092,24 @@ function renderHist(){
     row.appendChild(b); row.appendChild(d); el.appendChild(row);
   });
   renderTrash();
+}
+function openSaved(it){
+  errBox('#homeErr','');
+  getAudio(it.title).then(function(bl){
+    if(!bl){ openResult(it, null, true); return; }
+    show('working'); setProgress(0.1, LG('Ανοίγω το τραγούδι…','Opening the song…'));
+    var ctx; try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+    return readBuf(bl).then(function(buf){ return decodeAny(ctx, buf); }).then(function(ab){
+      try{ ctx.close(); }catch(e){}
+      setProgress(0.5, LG('Ετοιμάζω τον ήχο…','Preparing the sound…'));
+      return toStereo44(ab).then(function(st){ return toMono22k(ab).then(function(m){ return {st:st, m:m}; }); });
+    }).then(function(o){
+      if(state.audioURL) URL.revokeObjectURL(state.audioURL);
+      state.audioURL=URL.createObjectURL(bl);
+      state.signal=o.m; state.sr=22050; state.stereo44=o.st; state.voice=null; state.sep=null; sepJob=null; state.title=it.title;
+      openResult(it, state.audioURL, false);
+    });
+  }).catch(function(e){ openResult(it, null, true); });
 }
 function deleteSong(title){
   var h=load('ak-hist',[]), tr=load('ak-trash',[]), L=load('ak-lyr',{}), gone=null;
@@ -2045,7 +2146,11 @@ function renderTrash(){
   });
 }
 $('#trashEmpty').onclick=function(){
-  if(confirm(LG('Να σβηστούν για πάντα όλα τα τραγούδια του κάδου; Αυτό δεν γυρίζει πίσω.','Delete all songs in the bin for good? This cannot be undone.'))){ store('ak-trash',[]); renderTrash(); }
+  if(confirm(LG('Να σβηστούν για πάντα όλα τα τραγούδια του κάδου; Αυτό δεν γυρίζει πίσω.','Delete all songs in the bin for good? This cannot be undone.'))){
+    var keep={}; load('ak-hist',[]).forEach(function(x){ keep[x.title]=1; });
+    load('ak-trash',[]).forEach(function(x){ if(!keep[x.title]) delAudio(x.title); });
+    store('ak-trash',[]); renderTrash();
+  }
 };
 var toastTimer=null;
 function showToast(msg, undo){
@@ -2058,7 +2163,7 @@ function hideToast(){ $('#toast').classList.add('hidden'); }
 function saveHist(res, title){
   var h=load('ak-hist', []), old=null;
   h=h.filter(function(x){ if(x.title===title){ old=old||x; return false; } return true; });
-  var it={title:title, date:Date.now(), levels:res.levels, key:res.key, flats:res.flats, duration:res.duration, bpm:res.bpm, tuning:res.tuning, beats:res.beats};
+  var it={title:title, date:Date.now(), levels:res.levels, levelsMix:res.levelsMix, levelsInst:res.levelsInst, chordSrc:res.chordSrc, key:res.key, flats:res.flats, duration:res.duration, bpm:res.bpm, tuning:res.tuning, beats:res.beats};
   if(res.melody) it.melody=res.melody;
   h.unshift(it);
   if(h.length>30) h.length=30;
@@ -2078,6 +2183,7 @@ $('#fileIn').onchange=function(){
   var file=this.files[0]; if(!file) return;
   var ctx; try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
   show('working'); setProgress(0,LG('Ανοίγω το τραγούδι…','Opening the song…'));
+  state.pendingBlob=Promise.resolve(file);
   readBuf(file).then(function(buf){ return decodeAny(ctx, buf); }).then(function(ab){
     try{ ctx.close(); }catch(e){}
     setProgress(0.02,LG('Ετοιμάζω τον ήχο…','Preparing the sound…'));
@@ -2129,6 +2235,26 @@ function toStereo44(ab){
     }).catch(function(){ return null; });
   }catch(e){ return Promise.resolve(null); }
 }
+// ---------- the songs' sound is kept on this computer (IndexedDB) ----------
+var IDB=null;
+function idb(){
+  if(IDB) return IDB;
+  IDB=new Promise(function(ok,bad){
+    if(!window.indexedDB){ bad(new Error('no db')); return; }
+    var r=indexedDB.open('akordes',1);
+    r.onupgradeneeded=function(){ r.result.createObjectStore('audio'); };
+    r.onsuccess=function(){ ok(r.result); }; r.onerror=function(){ bad(r.error); };
+  });
+  IDB.catch(function(){ IDB=null; });
+  return IDB;
+}
+function idbDo(mode, fn){ return idb().then(function(d){ return new Promise(function(ok,bad){ var tx=d.transaction('audio',mode), st=tx.objectStore('audio'), res; var rq=fn(st); if(rq) rq.onsuccess=function(){ res=rq.result; }; tx.oncomplete=function(){ ok(res); }; tx.onerror=function(){ bad(tx.error); }; }); }); }
+function putAudio(k,blob){ return idbDo('readwrite', function(st){ return st.put(blob,k); }); }
+function getAudio(k){ return idbDo('readonly', function(st){ return st.get(k); }).catch(function(){ return null; }); }
+function delAudio(k){ return idbDo('readwrite', function(st){ return st.delete(k); }).catch(function(){}); }
+function moveAudio(a,b){ return getAudio(a).then(function(bl){ if(!bl) return; return putAudio(b,bl).then(function(){ return delAudio(a); }); }); }
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+function markAudio(title){ var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===title) x.audio=true; }); store('ak-hist',h); renderHist(); }
 function loadScript(src){
   return new Promise(function(ok,bad){
     if(document.querySelector('script[data-ld="'+src+'"]')){ var w=setInterval(function(){ if(document.querySelector('script[data-ld="'+src+'"]').dataset.ok){ clearInterval(w); ok(); } },100); return; }
@@ -2149,7 +2275,7 @@ function manualResample(ab, sr){
 function setProgress(fr,msg){ $('#workBar').style.width=Math.round(fr*100)+'%'; $('#workPct').textContent=Math.round(fr*100)+'%'; if(msg) $('#workMsg').textContent=msg; }
 function runAnalysis(signal, sr, title, keepAudio){
   show('working'); setProgress(0,LG('Ακούω προσεκτικά το τραγούδι…','Listening carefully to the song…'));
-  state.signal=signal; state.sr=sr; state.title=title; state.voice=null;
+  state.signal=signal; state.sr=sr; state.title=title; state.voice=null; state.sep=null; sepJob=null;
   var MSG={beats:LG('Βρίσκω τον ρυθμό του τραγουδιού…','Finding the song’s beat…'), listen:LG('Ακούω τις νότες…','Listening to the notes…'), model:LG('Η τεχνητή νοημοσύνη αναγνωρίζει τις συγχορδίες…','The artificial intelligence is recognising the chords…')};
   var old=function(){ return CE.analyzeSong(signal, {sr:sr, level:state.level, onProgress:function(p){ setProgress(0.03+0.97*p, p>0.85?LG('Βρίσκω πότε αλλάζουν οι συγχορδίες…','Finding when the chords change…'):null); }}); };
   var job = (sr===22050) ? loadScript('btc-model.js').then(function(){
@@ -2158,6 +2284,8 @@ function runAnalysis(signal, sr, title, keepAudio){
     }).catch(function(e){ if(window.console) console.warn('AI chords failed, using the old method', e); return old(); }) : old();
   job.then(function(res){
     saveHist(res, title); renderHist();
+    var pb=state.pendingBlob; state.pendingBlob=null;
+    if(pb) Promise.resolve(pb).then(function(bl){ if(bl && bl.size) return putAudio(title, bl).then(function(){ markAudio(title); }); }).catch(function(){});
     openResult(res, state.audioURL, false);
   }).catch(function(e){ show('home'); errBox('#homeErr',LG('Κάτι πήγε στραβά στην ανάλυση: ','Something went wrong in the analysis: ')+esc(e&&e.message||e)); });
 }
@@ -2167,6 +2295,8 @@ var audio=new Audio(); audio.preservesPitch=true; audio.webkitPreservesPitch=tru
 function openResult(res, url, fromHist){
   state.res=res; state.fromHistory=fromHist; state.capo=0; state.trans=0;
   if(fromHist){ state.signal=null; state.stereo44=null; state.voice=null; }
+  if(!fromHist || true){ Object.keys(stemURL).forEach(function(k){ try{ URL.revokeObjectURL(stemURL[k]); }catch(e){} }); stemURL={}; stemCur='mix'; }
+  if(fromHist && res.levelsMix && res.chordSrc==='inst' && res.levelsInst) res.levels=res.levelsInst;
   alignTried={};
   if(!fromHist) res.title=state.title;
   applyLevel(); melView.from=null; melView.to=null; melBusy=false;
@@ -2179,7 +2309,7 @@ function openResult(res, url, fromHist){
   lyrMode='view';
   $('#capoMsg').textContent='';
   $('#playBtn').textContent='▶';
-  show('results'); renderAll(); paintMode();
+  show('results'); renderAll(); paintMode(); paintStems(); fitScreen(); melSrc='mix'; paintPlay(); var tt=$('#tabTime'); if(tt) tt.textContent='0:00';
 }
 function updateNote(){
   var res=state.res;
@@ -2217,7 +2347,7 @@ function segAt(t){ var sg=state.res.segments; for(var i=0;i<sg.length;i++) if(t>
 function updateNow(force){
   if(!state.res) return;
   followLyrics(force); followMelody(force);
-  var t=audio.src?audio.currentTime:0, i=segAt(t);
+  var t=audio.src?nowT():0, i=segAt(t);
   if(i===lastIdx && !force) return; lastIdx=i;
   var sg=state.res.segments, s=sg[i], box=$('#nowChord');
   if(!audio.src){ // history view: show first chord
@@ -2236,19 +2366,29 @@ function updateNow(force){
   var tl=document.querySelector('.tile[data-i="'+i+'"]'); if(tl && audio.src && !audio.paused){ tl.classList.add('cur'); var r=tl.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight){} }
   if(tl && audio.src) tl.classList.add('cur');
 }
+// what is shown runs slightly ahead of the sound, so you see the change in time (adjustable)
+var syncAdj=load('ak-sync', 0);
+function nowT(){ return audio.currentTime + 0.12 + syncAdj; }
+function paintSync(){ var v=$('#syncV'); if(v) v.textContent=(syncAdj>0?'+':'')+syncAdj.toFixed(1); }
 function tick(){
   if(audio.src && !audio.paused){
     updateNow(false);
     var d=audio.duration||state.res.duration||1;
     $('#seek').value=Math.round(1000*audio.currentTime/d);
-    $('#timeLbl').textContent=fmt(audio.currentTime)+' / '+fmt(d);
-    var i=segAt(audio.currentTime), sg=state.res.segments, cd=$('#cd');
-    if(cd && i>=0){ var left=sg[i].end-audio.currentTime; cd.textContent= left<4 ? '('+LG('σε ','in ')+Math.ceil(left/ (audio.playbackRate||1))+'″)' : ''; }
+    $('#timeLbl').textContent=fmt(audio.currentTime)+' / '+fmt(d); var tt=$('#tabTime'); if(tt) tt.textContent=fmt(audio.currentTime);
+    var i=segAt(nowT()), sg=state.res.segments, cd=$('#cd');
+    if(cd && i>=0){ var left=sg[i].end-nowT(); cd.textContent= left<4 ? '('+LG('σε ','in ')+Math.ceil(left/ (audio.playbackRate||1))+'″)' : ''; }
   }
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-function playPause(){ if(!audio.src) return; if(audio.paused){ audio.play(); $('#playBtn').textContent='⏸'; } else { audio.pause(); $('#playBtn').textContent='▶'; } }
+function playPause(){ if(!audio.src) return; if(audio.paused){ audio.play(); } else { audio.pause(); } }
+function paintPlay(){ var on=!audio.paused; $('#playBtn').textContent=on?'⏸':'▶'; var t=$('#tabPlay'); if(t){ t.textContent=on?'⏸':'▶'; t.parentNode.style.visibility=audio.src?'visible':'hidden'; } }
+audio.addEventListener('play', paintPlay); audio.addEventListener('pause', paintPlay); audio.addEventListener('emptied', paintPlay);
+$('#tabPlay').onclick=function(){ playPause(); };
+$('#syncM').onclick=function(){ syncAdj=Math.round((syncAdj+0.1)*10)/10; store('ak-sync',syncAdj); paintSync(); updateNow(true); };
+$('#syncP').onclick=function(){ syncAdj=Math.round((syncAdj-0.1)*10)/10; store('ak-sync',syncAdj); paintSync(); updateNow(true); };
+paintSync();
 $('#playBtn').onclick=playPause;
 audio.onended=function(){ $('#playBtn').textContent='▶'; if(lyrMode==='sync') syncFinish(); };
 audio.onloadedmetadata=function(){ $('#timeLbl').textContent='0:00 / '+fmt(audio.duration); };
@@ -2292,8 +2432,8 @@ $('#homeBtn').onclick=function(){ if(live) stopLive(false); try{ if(ytPlayer) yt
 
 // ---------- tabs ----------
 var curTab='lyr';
-function setTab(t){ curTab=t; document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); }); ['lyr','sheet','diags','mel'].forEach(function(x){ $('#p-'+x).classList.toggle('hidden', x!==t); }); lastLine=-2; lastNote=-2; if(t==='mel') renderMelody(); }
-document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick=function(){ setTab(b.dataset.t); }; });
+function setTab(t){ curTab=t; document.querySelectorAll('#tabs button[data-t]').forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); }); ['lyr','sheet','diags','mel'].forEach(function(x){ $('#p-'+x).classList.toggle('hidden', x!==t); }); lastLine=-2; lastNote=-2; if(t==='mel') renderMelody(); }
+document.querySelectorAll('#tabs button[data-t]').forEach(function(b){ b.onclick=function(){ setTab(b.dataset.t); }; });
 
 // ---------- rename ----------
 $('#renameBtn').onclick=function(){
@@ -2302,6 +2442,7 @@ $('#renameBtn').onclick=function(){
   r.title=nw; state.title=nw; $('#resTitle').textContent='🎵 '+nw;
   var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===old) x.title=nw; }); store('ak-hist',h);
   var L=load('ak-lyr',{}); if(L[old]){ L[nw]=L[old]; delete L[old]; store('ak-lyr',L); }
+  moveAudio(old, nw);
   renderHist();
 };
 
@@ -2344,8 +2485,9 @@ function buildRows(ly){
       var pos;
       if(W && wtimes){
         // the word that is sung when the chord changes (or the first one right after)
-        var best=-1, bd=1e9;
-        for(var w=0;w<W.length;w++){ var wtm=wtimes[w]; if(wtm==null) continue; var d=wtm-sg.start; var cost=d>=-0.3 ? Math.abs(d) : 2+Math.abs(d); if(cost<bd){ bd=cost; best=w; } }
+        // the last word that has started by the change; if the next word starts right after it, that one
+        var best=-1;
+        for(var w=0;w<W.length;w++){ var wtm=wtimes[w]; if(wtm==null) continue; if(wtm<=sg.start+0.12) best=w; else { if(best<0 || wtm-sg.start<0.3) best=w; break; } }
         pos = best<0 ? len : W[best].pos;
         if(best>=0 && wtimes[best]<sg.start-0.3 && best===W.length-1) pos=len;
       } else {
@@ -2367,15 +2509,83 @@ function buildRows(ly){
   });
   return rows;
 }
+// ---------- the song split in two: voice / instruments ----------
+var sepJob=null;
+function canSep(){ return !!state.stereo44 && location.protocol.indexOf('http')===0 && !!window.Promise; }
+function getSep(onP){
+  if(state.sep) return Promise.resolve(state.sep);
+  if(!canSep()) return Promise.resolve(null);
+  if(sepJob) return sepJob;
+  sepJob=loadScript('ort.wasm.min.js').then(function(){ return window.VoiceSep.load(); })
+    .then(function(){ return window.VoiceSep.separate(state.stereo44, function(p){ if(onP) onP(p); sepProg(p); }); })
+    .then(function(v){ state.sep=v; sepJob=null; return v; })
+    .catch(function(e){ sepJob=null; if(window.console) console.warn('separation failed', e); return null; });
+  return sepJob;
+}
+var sepListeners=[];
+function sepProg(p){ sepListeners.forEach(function(f){ try{ f(p); }catch(e){} }); }
+var stemURL={}, stemCur='mix';
+function paintStems(){
+  var ok=canSep() && !!audio.src && !state.fromHistory;
+  $('#stemRow').classList.toggle('hidden', !ok); $('#srcRow').classList.toggle('hidden', !ok);
+  document.querySelectorAll('#stemSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.k===stemCur); });
+  var src=(state.res && state.res.chordSrc)||'mix';
+  document.querySelectorAll('#srcSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.k===src); });
+}
+function setStem(k){
+  if(k===stemCur) return;
+  var go=function(){
+    var url = k==='mix' ? state.audioURL : stemURL[k];
+    if(!url) return;
+    var t=audio.currentTime, playing=!audio.paused, rate=audio.playbackRate;
+    audio.src=url; audio.playbackRate=rate;
+    audio.addEventListener('loadedmetadata', function once(){ audio.removeEventListener('loadedmetadata', once); audio.currentTime=t; if(playing) audio.play(); }, false);
+    stemCur=k; paintStems(); $('#stemMsg').textContent='';
+  };
+  if(k==='mix' || stemURL[k]) { go(); return; }
+  $('#stemMsg').textContent=LG('Ξεχωρίζω τη φωνή από τα όργανα… 0%','Separating the voice from the instruments… 0%');
+  var lis=function(p){ $('#stemMsg').textContent=LG('Ξεχωρίζω τη φωνή από τα όργανα… ','Separating the voice from the instruments… ')+Math.round(p*100)+'%'; };
+  sepListeners.push(lis);
+  getSep().then(function(v){
+    sepListeners=sepListeners.filter(function(f){ return f!==lis; });
+    if(!v){ $('#stemMsg').textContent=LG('Δεν μπόρεσα να το ξεχωρίσω.','I could not separate it.'); return; }
+    if(!stemURL.voice){ stemURL.voice=URL.createObjectURL(wavStereo(v.voiceSt, 44100)); stemURL.inst=URL.createObjectURL(wavStereo(v.instSt, 44100)); }
+    go();
+  });
+}
+document.querySelectorAll('#stemSeg button').forEach(function(b){ b.onclick=function(){ setStem(b.dataset.k); }; });
+function setChordSrc(k){
+  var r=state.res; if(!r) return;
+  var cur=r.chordSrc||'mix'; if(k===cur) return;
+  if(!r.levelsMix) r.levelsMix=r.levels;
+  var apply=function(){
+    r.levels = k==='inst' ? r.levelsInst : r.levelsMix; r.chordSrc=k;
+    applyLevel(); updateNote(); renderAll(); paintMode(); paintStems();
+    var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title){ x.levels=r.levels; x.levelsMix=r.levelsMix; x.levelsInst=r.levelsInst; x.chordSrc=k; } }); store('ak-hist',h);
+  };
+  if(k==='mix' || r.levelsInst){ apply(); $('#srcMsg').textContent=''; return; }
+  $('#srcMsg').textContent=LG('Ξεχωρίζω τα όργανα… 0%','Separating the instruments… 0%');
+  var lis=function(p){ $('#srcMsg').textContent=LG('Ξεχωρίζω τα όργανα… ','Separating the instruments… ')+Math.round(p*100)+'%'; };
+  sepListeners.push(lis);
+  getSep().then(function(v){
+    sepListeners=sepListeners.filter(function(f){ return f!==lis; });
+    if(!v){ $('#srcMsg').textContent=LG('Δεν μπόρεσα να ξεχωρίσω τα όργανα.','I could not separate the instruments.'); return; }
+    $('#srcMsg').textContent=LG('Η τεχνητή νοημοσύνη ακούει μόνο τα όργανα…','The AI is listening to the instruments only…');
+    return loadScript('btc-model.js').then(function(){ return window.ChordAI.analyze(v.inst, {level:state.level, onProgress:function(p){ $('#srcMsg').textContent=LG('Η τεχνητή νοημοσύνη ακούει μόνο τα όργανα… ','The AI is listening to the instruments only… ')+Math.round(p*100)+'%'; }}); })
+      .then(function(res2){ r.levelsInst=res2.levels; $('#srcMsg').textContent=''; apply(); });
+  }).catch(function(){ $('#srcMsg').textContent=LG('Κάτι πήγε στραβά.','Something went wrong.'); });
+}
+document.querySelectorAll('#srcSeg button').forEach(function(b){ b.onclick=function(){ setChordSrc(b.dataset.k); }; });
+
 // ---------- automatic alignment of the lyrics with the voice ----------
 var alignBusy=false, alignTried={};
 function canAlign(){ return !!state.signal; }
 function getVoice(onP){
   if(state.voice) return Promise.resolve(state.voice);
-  if(!state.stereo44 || location.protocol.indexOf('http')!==0) return Promise.resolve(null);
-  return loadScript('ort.wasm.min.js').then(function(){ return window.VoiceSep.load(); })
-    .then(function(){ return window.VoiceSep.separate(state.stereo44, onP); })
+  if(!canSep()) return Promise.resolve(null);
+  return getSep(onP)
     .then(function(v){
+      if(!v) return null;
       // no clear voice found (instrumental, or the separation failed): do not trust it
       var pr=Array.prototype.slice.call(v.presence).sort(function(a,b){return a-b;});
       var p90=pr[Math.floor(pr.length*0.9)]||0;
@@ -2461,8 +2671,8 @@ function renderLyrics(){
 function followLyrics(force){
   if(curTab!=='lyr' || lyrMode!=='view') return;
   var ly=getLyr(); if(!ly || !ly.times || !audio.src) return;
-  var t=audio.currentTime, li=-1;
-  for(var i=0;i<ly.times.length;i++) if(ly.times[i]!=null && t>=ly.times[i]-0.25) li=i;
+  var t=nowT(), li=-1;
+  for(var i=0;i<ly.times.length;i++) if(ly.times[i]!=null && t>=ly.times[i]-0.15) li=i;
   if(li===lastLine && !force) return; lastLine=li;
   var box=$('#lyrBox'); box.querySelectorAll('.lline.cur').forEach(function(e){ e.classList.remove('cur'); });
   var el=box.querySelector('.lline[data-li="'+li+'"]'); if(!el) return;
@@ -2539,22 +2749,24 @@ var SH_STEP=[0,0,1,1,2,3,3,4,4,5,5,6], SH_ACC=[0,1,0,1,0,0,1,0,1,0,1,0];
 var FL_STEP=[0,1,1,2,2,3,4,4,5,5,6,6], FL_ACC=[0,-1,0,-1,0,0,-1,0,-1,0,-1,0];
 function spell(m, flats){ var pc=((m%12)+12)%12, oct=Math.floor(m/12)-1; return {step:(flats?FL_STEP:SH_STEP)[pc], acc:(flats?FL_ACC:SH_ACC)[pc], oct:oct}; }
 function noteNameGr(m, flats){ var sp=spell(m,flats); return STEP_GR[sp.step]+(sp.acc>0?'♯':sp.acc<0?'♭':''); }
+var melSrc='mix', MELKEY={mix:'melody', inst:'melodyInst', voice:'melodyVoice'};
+function curMel(){ var r=state.res; return r ? r[MELKEY[melSrc]] : null; }
 function ensureMelody(){
-  var r=state.res;
-  if(r.melody || melBusy) return;
+  var r=state.res, key=MELKEY[melSrc];
+  if(r[key] || melBusy===key) return;
   if(!state.signal){ return; }
-  melBusy=true;
-  var sig=state.signal, sr=state.sr;
-  CE.analyzeMelody(sig, {sr:sr, tuning:r.tuning||0, onProgress:function(p){ var b=$('#melProg'); if(b) b.style.width=Math.round(p*100)+'%'; }})
+  melBusy=key;
+  var src = melSrc==='mix' ? Promise.resolve({sig:state.signal}) : getSep(function(p){ var b=$('#melProg'); if(b) b.style.width=Math.round(p*50)+'%'; }).then(function(v){ if(!v) throw new Error(LG('δεν μπόρεσα να ξεχωρίσω τη φωνή από τα όργανα','I could not separate voice and instruments')); return {sig: melSrc==='voice'?v.voice:v.inst, half:true}; });
+  src.then(function(o){ return CE.analyzeMelody(o.sig, {sr:22050, tuning:r.tuning||0, onProgress:function(p){ var b=$('#melProg'); if(b) b.style.width=Math.round((o.half?50+50*p:100*p))+'%'; }}); })
   .then(function(m){
-    melBusy=false; r.melody={notes:m.notes.map(function(n){ return {s:+n.s.toFixed(3), e:+n.e.toFixed(3), m:n.m, c:+n.c.toFixed(2)}; })};
-    var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title) x.melody=r.melody; }); store('ak-hist',h); renderHist();
-    if(state.res===r) renderMelody();
+    melBusy=false; r[key]={notes:m.notes.map(function(n){ return {s:+n.s.toFixed(3), e:+n.e.toFixed(3), m:n.m, c:+n.c.toFixed(2)}; })};
+    var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title) x[key]=r[key]; }); store('ak-hist',h); renderHist();
+    if(state.res===r && MELKEY[melSrc]===key) renderMelody();
   }).catch(function(e){ melBusy=false; $('#melBox').innerHTML='<div class="err">'+LG('Δεν μπόρεσα να βγάλω τις νότες: ','I could not find the notes: ')+esc(e&&e.message||e)+'</div>'; });
 }
 // choose the octave that fits the guitar best (sounding E2=40 … E5=76 ≈ 12th fret on the high string)
 function guitarNotes(){
-  var r=state.res, ns=r.melody.notes.map(function(n){ return {s:n.s,e:n.e,m:n.m+state.trans,c:n.c}; });
+  var r=state.res, ns=curMel().notes.map(function(n){ return {s:n.s,e:n.e,m:n.m+state.trans,c:n.c}; });
   var best=0, bs=-1e9, ms=ns.map(function(n){return n.m;}).sort(function(a,b){return a-b;}), med=ms.length?ms[ms.length>>1]:60;
   [0,-12,12,-24].forEach(function(k){ var c=0; ns.forEach(function(n){ if(n.m+k>=40+state.capo && n.m+k<=76+state.capo) c++; }); var sc=c-0.02*ns.length*Math.abs(med+k-60)/12; if(sc>bs){ bs=sc; best=k; } });
   ns.forEach(function(n){ n.m+=best; });
@@ -2618,76 +2830,115 @@ function noteGlyph(x, y, col, k, dot, up){
   if(dot) g+='<circle cx="'+(x+(k==='w'?17:16))+'" cy="'+(y-3)+'" r="3" fill="#222"/>';
   return g;
 }
+// ---------- the guitar neck ----------
+var NECK_FRETS=15, STR_GR=LG(['Μι','Σι','Σολ','Ρε','Λα','Μι'],['E','B','G','D','A','E']);
+function fretX(f, x0, x1){ var L=(x1-x0)/(1-Math.pow(2,-NECK_FRETS/12)); return x0+L*(1-Math.pow(2,-f/12)); }
+function noteX(f, x0, x1){ return f===0 ? x0-32 : (fretX(f-1,x0,x1)+fretX(f,x0,x1))/2; }
+function neckSVG(cur, nexts, fl){
+  var W=980, H=330, x0=130, x1=W-20, y0=44, y1=H-66, sp=(y1-y0)/5, s='<svg viewBox="0 0 '+W+' '+H+'" class="neck">';
+  s+='<rect x="'+x0+'" y="'+(y0-14)+'" width="'+(x1-x0)+'" height="'+(y1-y0+28)+'" rx="6" fill="#8a5a2b"/>';
+  s+='<rect x="'+x0+'" y="'+(y0-14)+'" width="'+(x1-x0)+'" height="'+(y1-y0+28)+'" rx="6" fill="url(#wood)" opacity=".35"/>';
+  s+='<defs><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>';
+  [3,5,7,9,15].forEach(function(f){ var x=noteX(f,x0,x1); s+='<circle cx="'+x+'" cy="'+((y0+y1)/2)+'" r="9" fill="#f4e7cf" opacity=".9"/>'; });
+  var x12=noteX(12,x0,x1); s+='<circle cx="'+x12+'" cy="'+(y0+sp*1.5)+'" r="9" fill="#f4e7cf"/><circle cx="'+x12+'" cy="'+(y0+sp*3.5)+'" r="9" fill="#f4e7cf"/>';
+  for(var f=1; f<=NECK_FRETS; f++){ var x=fretX(f,x0,x1); s+='<line x1="'+x+'" y1="'+(y0-14)+'" x2="'+x+'" y2="'+(y1+14)+'" stroke="#d9d9d9" stroke-width="3"/>'; s+='<text x="'+noteX(f,x0,x1)+'" y="'+(H-20)+'" font-size="20" font-weight="700" text-anchor="middle" fill="#6b5d52">'+f+'</text>'; }
+  s+='<rect x="'+(x0-6)+'" y="'+(y0-14)+'" width="10" height="'+(y1-y0+28)+'" fill="#f8f4ea"/>';
+  for(var i=0;i<6;i++){ var y=y0+i*sp; s+='<line x1="'+(x0-40)+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#e9e3d6" stroke-width="'+(1.2+i*0.55)+'"/>'; s+='<text x="'+(x0-72)+'" y="'+(y+8)+'" font-size="22" font-weight="800" text-anchor="end" fill="#555">'+STR_GR[i]+'</text>'; }
+  if(state.capo) s+='<rect x="'+(fretX(state.capo,x0,x1)-12)+'" y="'+(y0-18)+'" width="14" height="'+(y1-y0+36)+'" rx="5" fill="#333" opacity=".85"/>';
+  function dot(n, big, label){
+    if(!n || !n.tab) return '';
+    var fr=n.tab.f+state.capo, x=noteX(fr,x0,x1), y=y0+n.tab.si*sp, sp2=spell(n.m+12,fl), col=STEP_COL[sp2.step], ink=NOTE_INK[sp2.step], nm=noteNameGr(n.m, fl);
+    if(big) return '<circle cx="'+x+'" cy="'+y+'" r="27" fill="'+col+'" stroke="#111" stroke-width="4"/><text x="'+x+'" y="'+(y+8)+'" font-size="'+(nm.length>2?17:21)+'" font-weight="900" text-anchor="middle" fill="'+ink+'">'+esc(nm)+'</text>';
+    return '<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+col+'" opacity=".55" stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"/><text x="'+x+'" y="'+(y+7)+'" font-size="18" font-weight="900" text-anchor="middle" fill="#111">'+label+'</text>';
+  }
+  (nexts||[]).slice().reverse().forEach(function(n,i,arr){ s+=dot(n,false,String(arr.length-i)); });
+  s+=dot(cur,true);
+  return s+'</svg>';
+}
 function renderMelody(){
   var box=$('#melBox'), r=state.res; if(!box || !r) return;
-  if(!r.melody){
-    if(!state.signal){ box.innerHTML='<div class="warn">'+LG('Για να βγάλω τις νότες χρειάζομαι τον ήχο. Ξαναβάλε το τραγούδι (από αρχείο ή YouTube) και άνοιξε πάλι αυτή την καρτέλα.','To find the notes I need the sound. Load the song again (from a file or YouTube) and open this tab again.')+'</div>'; return; }
-    box.innerHTML='<div style="text-align:center;padding:30px 10px"><div style="font-size:2.6rem">🎼</div><h2>'+LG('Ακούω τη μελωδία νότα-νότα…','Listening to the melody note by note…')+'</h2><div class="bar"><div id="melProg"></div></div><div class="muted" style="font-size:.85rem">'+LG('Βρίσκω το όργανο ή τη φωνή που ακούγεται πιο δυνατά: το σόλο της κιθάρας ή του μπουζουκιού, ή τη φωνή του τραγουδιστή.','I find the instrument or voice that sounds loudest: the guitar or bouzouki solo, or the singer’s voice.')+'</div></div>';
-    ensureMelody(); return;
+  var canPart = canSep() && !state.fromHistory;
+  var srcBar = '<div class="mbar noprint"><span style="font-weight:700">'+LG('Νότες από:','Notes from:')+'</span><div class="seg" id="melSrcSeg">'+
+    ['mix','inst','voice'].map(function(k){ var lbl={mix:LG('Όλο το τραγούδι','The whole song'), inst:LG('🎸 Μόνο τα όργανα','🎸 Only the instruments'), voice:LG('🎤 Μόνο τη φωνή','🎤 Only the voice')}[k];
+      var dis = k!=='mix' && !canPart && !r[MELKEY[k]];
+      return '<button data-k="'+k+'"'+(k===melSrc?' class="on"':'')+(dis?' disabled style="opacity:.4"':'')+'>'+lbl+'</button>'; }).join('')+'</div></div>';
+  var mel=curMel();
+  if(!mel){
+    if(!state.signal){ box.innerHTML=srcBar+'<div class="warn">'+LG('Για να βγάλω τις νότες χρειάζομαι τον ήχο. Ξαναβάλε το τραγούδι (από αρχείο ή YouTube) και άνοιξε πάλι αυτή την καρτέλα.','To find the notes I need the sound. Load the song again (from a file or YouTube) and open this tab again.')+'</div>'; bindMelSrc(); return; }
+    box.innerHTML=srcBar+'<div style="text-align:center;padding:30px 10px"><div style="font-size:2.6rem">🎸</div><h2>'+LG('Ακούω τη μελωδία νότα-νότα…','Listening to the melody note by note…')+'</h2><div class="bar"><div id="melProg"></div></div><div class="muted" style="font-size:.85rem">'+(melSrc==='mix'?LG('Βρίσκω το όργανο ή τη φωνή που ακούγεται πιο δυνατά.','I find the instrument or voice that sounds loudest.'):melSrc==='inst'?LG('Πρώτα βγάζω τη φωνή από τη μέση, για να ακούσω καθαρά τα όργανα (το σόλο).','First I take the voice out, to hear the instruments (the solo) clearly.'):LG('Πρώτα ξεχωρίζω τη φωνή, για να ακούσω μόνο τη μελωδία του τραγουδιστή.','First I separate the voice, to hear only the singer’s melody.'))+'</div></div>';
+    bindMelSrc(); ensureMelody(); return;
   }
   var all=guitarNotes(), fl=flatsFor(state.trans);
   var from=melView.from, to=melView.to;
   var notes=all.filter(function(n){ return (from===null||n.e>from) && (to===null||n.s<to); });
   melCache=notes;
-  var html='<div class="mbar noprint">'+
+  var html=srcBar+'<div class="neckwrap" id="neckBox"></div>'+
+    '<div class="mbar noprint">'+
     '<button class="mid" id="melFrom">'+LG('📍 Αρχή του σόλο εδώ','📍 Solo starts here')+'</button>'+
     '<button class="mid" id="melTo">'+LG('📍 Τέλος του σόλο εδώ','📍 Solo ends here')+'</button>'+
     (from!==null||to!==null?'<button class="mid" id="melAll">'+LG('↺ Όλο το τραγούδι','↺ Whole song')+'</button>':'')+
     '<span class="muted" style="font-size:.85rem">'+(from!==null||to!==null?LG('Δείχνω από','Showing from')+' <b>'+fmt(from||0)+'</b> '+LG('έως','to')+' <b>'+fmt(to===null?r.duration:to)+'</b>':LG('Δείχνω όλο το τραγούδι','Showing the whole song'))+'</span></div>'+
     '<details class="noprint" style="margin-bottom:8px;font-size:.85rem"><summary style="cursor:pointer;font-weight:700">'+LG('❓ Πώς διαβάζεται','❓ How to read it')+'</summary>'+
-    '<p style="margin:6px 0">'+LG('Κάθε <b>χρωματιστό σημάδι</b> είναι μια νότα. Όσο πιο <b>ψηλά</b> στις 5 γραμμές, τόσο πιο ψιλή η νότα. Το <b>σχήμα</b> της δείχνει <b>πόσους χρόνους κρατάει</b>, όπως στο πεντάγραμμο (δες τα σημάδια πιο κάτω). Οι αχνές κάθετες γραμμές είναι οι χτύποι του ρυθμού. Από κάτω γράφει το <b>όνομα</b> (Ντο, Ρε, Μι…) και πιο κάτω στις 6 γραμμές της κιθάρας το <b>τάστο</b>: η πάνω γραμμή είναι η λεπτή χορδή (Μι), η κάτω η χοντρή. 0 = ανοιχτή χορδή.','Each <b>coloured mark</b> is a note. The <b>higher</b> on the 5 lines, the higher the note. Its <b>shape</b> shows <b>how many beats it lasts</b>, as on the staff (see the marks below). The faint vertical lines are the beats of the rhythm. Below is the <b>name</b> (C, D, E…) and further down, on the 6 guitar lines, the <b>fret</b>: the top line is the thin string (E), the bottom the thick one. 0 = open string.')+'</p>'+
-    '<p style="margin:6px 0">'+LG('Πάτα πάνω σε μια νότα για να την <b>ακούσεις</b>. Πάτα στη σειρά για να πάει το τραγούδι εκεί. Βάλε ταχύτητα 50% για να τη μάθεις αργά.','Tap a note to <b>hear</b> it. Tap the row to move the song there. Set speed to 50% to learn it slowly.')+'</p>'+
-    '<p style="margin:6px 0" class="muted">'+LG('Όταν δεν παίζει σόλο, γράφει τη μελωδία της φωνής, που κι αυτή παίζεται στην κιθάρα. Τα αχνά σημάδια είναι νότες για τις οποίες δεν είμαι σίγουρος.','When there is no solo, it writes the vocal melody, which can also be played on guitar. Faint marks are notes I am not sure about.')+'</p></details>'+
-    '<div class="legend">'+STEP_GR.map(function(g,i){ return '<span style="background:'+STEP_COL[i]+';color:'+NOTE_INK[i]+'">'+g+'</span>'; }).join('')+'</div>'+
-    '<div class="durleg">'+DURS.map(function(d){ return '<span><svg viewBox="0 0 44 60" width="34" height="46">'+noteGlyph(18, d.k==='w'?32:44, '#555', d.k, d.dot, true)+'</svg><span><b>'+d.nm+'</b><br>'+d.txt+'</span></span>'; }).join('')+'</div>';
-  if(!notes.length){ box.innerHTML=html+'<div class="warn">'+LG('Δεν βρήκα νότες σε αυτό το κομμάτι.','I found no notes in this piece.')+'</div>'; bindMel(); return; }
-  // rows of two bars (8 beats)
+    '<p style="margin:6px 0">'+LG('<b>Πάνω</b> είναι το μπράτσο της κιθάρας, όπως το βλέπεις όταν την κρατάς: πάνω η λεπτή χορδή (Μι), κάτω η χοντρή. Οι αριθμοί από κάτω είναι τα τάστα. Η <b>μεγάλη χρωματιστή μπίλια</b> δείχνει πού πατάς τώρα· οι αχνές με το <b>1</b> και το <b>2</b> είναι οι επόμενες νότες.','<b>At the top</b> is the guitar neck, as you see it when you hold the guitar: the thin string (E) on top, the thick one at the bottom. The numbers below are the frets. The <b>big coloured ball</b> shows where you press now; the faint ones with <b>1</b> and <b>2</b> are the next notes.')+'</p>'+
+    '<p style="margin:6px 0">'+LG('<b>Από κάτω</b> είναι όλο το σόλο, γραμμή-γραμμή: πάνω το <b>πεντάγραμμο</b> με το όνομα κάτω από κάθε νότα, και πιο κάτω οι 6 γραμμές είναι οι 6 χορδές (με την ίδια σειρά) και ο αριθμός μέσα σε κάθε χρωματιστό κουτάκι είναι το <b>τάστο</b> (0 = ανοιχτή χορδή). Όσο <b>πιο μακρύ</b> το κουτάκι, τόσο <b>περισσότερο κρατάει</b> η νότα. Οι αχνές κάθετες γραμμές είναι οι χτύποι του ρυθμού.','<b>Below</b> is the whole solo, line by line: the 6 lines are the 6 strings (same order) and the number inside each coloured box is the <b>fret</b> (0 = open string). The <b>longer</b> the box, the <b>longer</b> the note lasts. The faint vertical lines are the beats.')+'</p>'+
+    '<p style="margin:6px 0">'+LG('Πάτα σε μια νότα για να την <b>ακούσεις</b> και να τη δεις στο μπράτσο. Πάτα στη γραμμή για να πάει το τραγούδι εκεί. Βάλε ταχύτητα 50% για να τη μάθεις αργά. Τα αχνά κουτάκια είναι νότες για τις οποίες δεν είμαι σίγουρος.','Tap a note to <b>hear</b> it and see it on the neck. Tap the line to move the song there. Set the speed to 50% to learn it slowly. Faint boxes are notes I am not sure about.')+'</p></details>'+
+    '<div class="legend">'+STEP_GR.map(function(g,i){ return '<span style="background:'+STEP_COL[i]+';color:'+NOTE_INK[i]+'">'+g+'</span>'; }).join('')+'</div>';
+  if(!notes.length){ box.innerHTML=html+'<div class="warn">'+LG('Δεν βρήκα νότες σε αυτό το κομμάτι.','I found no notes in this piece.')+'</div>'; bindMel(); bindMelSrc(); return; }
   var spb = r.bpm ? 60/r.bpm : 0.5, rowDur = Math.max(2.4, Math.min(4.2, 4*spb));
   var t0 = from!==null ? from : Math.max(0, Math.floor(notes[0].s/rowDur)*rowDur);
-  if(from!==null) t0=from;
   var tEnd = to!==null ? to : notes[notes.length-1].e;
   var rows=[]; for(var t=t0; t<tEnd; t+=rowDur) rows.push([t, t+rowDur]);
-  var W=((box.clientWidth||innerWidth)<560)?420:640, LS=12, top=46, bottom=top+4*LS, tabTop=bottom+92, TS=13, H=tabTop+5*TS+16;
-  var beatList = (r.beats||[]);
-  rows.forEach(function(rw, ri){
-    var a=rw[0], b=rw[1], X=function(tt){ return 66+(W-80)*(tt-a)/(b-a); };
+  var W=((box.clientWidth||innerWidth)<560)?460:720, LX=56, LS=11, sTop=44, sBot=sTop+4*LS, top=sBot+88, TS=22, H=top+5*TS+22;
+  var beatList=(r.beats||[]);
+  rows.forEach(function(rw){
+    var a=rw[0], b=rw[1], X=function(tt){ return LX+14+(W-LX-26)*(tt-a)/(b-a); };
     var svg='<svg viewBox="0 0 '+W+' '+H+'">';
-    // beat grid
-    beatList.forEach(function(bt,bi){ if(bt>=a && bt<b) svg+='<line x1="'+X(bt)+'" y1="'+(top-30)+'" x2="'+X(bt)+'" y2="'+(tabTop+5*TS)+'" stroke="#e9dfcf" stroke-width="1.2"/>'; });
-    for(var l=0;l<5;l++) svg+='<line x1="10" y1="'+(top+l*LS)+'" x2="'+W+'" y2="'+(top+l*LS)+'" stroke="#555" stroke-width="1.3"/>';
-    svg+='<text x="12" y="'+(bottom+8)+'" font-size="'+(LS*5.6)+'" fill="#333" font-family="serif">𝄞</text>';
-    for(l=0;l<6;l++) svg+='<line x1="10" y1="'+(tabTop+l*TS)+'" x2="'+W+'" y2="'+(tabTop+l*TS)+'" stroke="#aaa" stroke-width="1"/>';
-    svg+='<text x="20" y="'+(tabTop+2.9*TS)+'" font-size="15" font-weight="800" fill="#888">TAB</text>';
+    beatList.forEach(function(bt){ if(bt>=a && bt<b) svg+='<line x1="'+X(bt)+'" y1="'+(sTop-30)+'" x2="'+X(bt)+'" y2="'+(top+5*TS+10)+'" stroke="#eee3d0" stroke-width="1.5"/>'; });
+    // staff (πεντάγραμμο)
+    for(var l=0;l<5;l++) svg+='<line x1="8" y1="'+(sTop+l*LS)+'" x2="'+W+'" y2="'+(sTop+l*LS)+'" stroke="#555" stroke-width="1.2"/>';
+    svg+='<text x="10" y="'+(sBot+9)+'" font-size="'+(LS*5.4)+'" fill="#333" font-family="serif">𝄞</text>';
+    // TAB: the 6 strings
+    for(l=0;l<6;l++){ svg+='<line x1="'+LX+'" y1="'+(top+l*TS)+'" x2="'+W+'" y2="'+(top+l*TS)+'" stroke="#9a8f80" stroke-width="'+(1+l*0.35)+'"/><text x="'+(LX-8)+'" y="'+(top+l*TS+6)+'" font-size="14" font-weight="800" text-anchor="end" fill="#777">'+STR_GR[l]+'</text>'; }
+    var spb=r.bpm?60/r.bpm:0.5;
     notes.forEach(function(n, ni){
-      if(n.s<a-0.001 || n.s>=b) return;
-      var w=spell(n.m+12, fl), dn=w.oct*7+w.step, y=bottom-(dn-30)*LS/2, x=X(n.s), xe=Math.min(W-4, X(Math.min(n.e,b)));
-      var col=STEP_COL[w.step], op=n.c<0.35?0.38:1, id=' data-ni="'+notes.indexOf(n)+'"';
-      svg+='<g class="mn"'+id+' opacity="'+op+'" style="cursor:pointer">';
-      // ledger lines
-      for(var ld=28; ld>=dn; ld-=2) svg+='<line x1="'+(x-12)+'" y1="'+(bottom-(ld-30)*LS/2)+'" x2="'+(x+12)+'" y2="'+(bottom-(ld-30)*LS/2)+'" stroke="#555" stroke-width="1.3"/>';
-      for(ld=40; ld<=dn; ld+=2) svg+='<line x1="'+(x-12)+'" y1="'+(bottom-(ld-30)*LS/2)+'" x2="'+(x+12)+'" y2="'+(bottom-(ld-30)*LS/2)+'" stroke="#555" stroke-width="1.3"/>';
-      var dd=durOf((n.e-n.s)/spb);
-      svg+='<circle class="halo" cx="'+x+'" cy="'+y+'" r="16" fill="#ffd43b" opacity="0"/>';
-      svg+=noteGlyph(x, y, col, dd.k, dd.dot, dn<34);
-      if(w.acc) svg+='<text x="'+(x-23)+'" y="'+(y+6)+'" font-size="18" font-weight="700" fill="#222">'+(w.acc>0?'♯':'♭')+'</text>';
-      var nm=noteNameGr(n.m, fl), nw=12+nm.length*10, ny=bottom+44+(ni%2)*24;
-      svg+='<rect x="'+(x-nw/2)+'" y="'+(ny-16)+'" width="'+nw+'" height="22" rx="7" fill="'+col+'" stroke="rgba(0,0,0,.3)"/>';
-      svg+='<text x="'+x+'" y="'+ny+'" font-size="16" font-weight="800" text-anchor="middle" fill="'+NOTE_INK[w.step]+'">'+esc(nm)+'</text>';
-      if(n.tab) svg+='<rect x="'+(x-10)+'" y="'+(tabTop+n.tab.si*TS-8)+'" width="20" height="16" fill="#fff"/><text x="'+x+'" y="'+(tabTop+n.tab.si*TS+6)+'" font-size="17" font-weight="800" text-anchor="middle" fill="#222">'+n.tab.f+'</text>';
+      if(n.s<a-0.001 || n.s>=b || !n.tab) return;
+      var sp2=spell(n.m+12, fl), col=STEP_COL[sp2.step], ink=NOTE_INK[sp2.step], x=X(n.s), xe=Math.min(W-2, X(Math.min(n.e,b))), y=top+n.tab.si*TS;
+      var wdt=Math.max(28, xe-x+14), op=n.c<0.35?0.4:1, nm=noteNameGr(n.m, fl);
+      var dn=sp2.oct*7+sp2.step, sy=sBot-(dn-30)*LS/2, dd=durOf((n.e-n.s)/spb);
+      svg+='<g class="mn" data-ni="'+notes.indexOf(n)+'" opacity="'+op+'" style="cursor:pointer">';
+      for(var ld=28; ld>=dn; ld-=2) svg+='<line x1="'+(x-11)+'" y1="'+(sBot-(ld-30)*LS/2)+'" x2="'+(x+11)+'" y2="'+(sBot-(ld-30)*LS/2)+'" stroke="#555" stroke-width="1.2"/>';
+      for(ld=40; ld<=dn; ld+=2) svg+='<line x1="'+(x-11)+'" y1="'+(sBot-(ld-30)*LS/2)+'" x2="'+(x+11)+'" y2="'+(sBot-(ld-30)*LS/2)+'" stroke="#555" stroke-width="1.2"/>';
+      svg+='<g transform="translate('+x+' '+sy+') scale(.85) translate('+(-x)+' '+(-sy)+')">'+noteGlyph(x, sy, col, dd.k, dd.dot, dn<34)+'</g>';
+      if(sp2.acc) svg+='<text x="'+(x-20)+'" y="'+(sy+5)+'" font-size="16" font-weight="700" fill="#222">'+(sp2.acc>0?'♯':'♭')+'</text>';
+      var nw=10+nm.length*9, ny=sBot+52+(ni%2)*20;
+      svg+='<rect x="'+(x-nw/2)+'" y="'+(ny-14)+'" width="'+nw+'" height="19" rx="6" fill="'+col+'"/><text x="'+x+'" y="'+ny+'" font-size="14" font-weight="800" text-anchor="middle" fill="'+ink+'">'+esc(nm)+'</text>';
+      svg+='<rect class="pill" x="'+(x-14)+'" y="'+(y-11)+'" width="'+wdt+'" height="22" rx="11" fill="'+col+'" stroke="#222" stroke-width="1.3"/>';
+      svg+='<text x="'+x+'" y="'+(y+6)+'" font-size="16" font-weight="900" text-anchor="middle" fill="'+ink+'">'+n.tab.f+'</text>';
       svg+='</g>';
     });
     svg+='</svg>';
     html+='<div class="melrow" data-a="'+a+'"><span class="tm">'+fmt(a)+'</span>'+svg+'</div>';
   });
-  if(state.capo) html='<div class="info" style="font-size:.9rem;margin-bottom:6px">'+LG('Τα τάστα είναι μετρημένα <b>από το καποτάστο</b> (καποτάστο στο '+state.capo+'ο).','Frets are counted <b>from the capo</b> (capo on fret '+state.capo+').')+'</div>'+html;
-  box.innerHTML=html; bindMel(); lastNote=-2; followMelody(true);
+  if(state.capo) html=html.replace('<div class="neckwrap"', '<div class="info" style="font-size:.9rem;margin-bottom:6px">'+LG('Τα τάστα στα κουτάκια είναι μετρημένα <b>από το καποτάστο</b> (καποτάστο στο '+state.capo+'ο).','Frets in the boxes are counted <b>from the capo</b> (capo on fret '+state.capo+').')+'</div><div class="neckwrap"');
+  box.innerHTML=html; bindMel(); bindMelSrc(); lastNote=-2; showNeck(0, true); followMelody(true);
+}
+var neckIdx=-1;
+function showNeck(i, quiet){
+  var nb=$('#neckBox'); if(!nb || !melCache) return;
+  if(i<0) i=0; neckIdx=i;
+  nb.innerHTML=neckSVG(melCache[i], [melCache[i+1], melCache[i+2]].filter(Boolean), flatsFor(state.trans));
+  document.querySelectorAll('#melBox .pill.on').forEach(function(e){ e.classList.remove('on'); e.setAttribute('stroke-width','1.3'); e.setAttribute('stroke','#222'); });
+  var p=document.querySelector('#melBox .mn[data-ni="'+i+'"] .pill'); if(p){ p.classList.add('on'); p.setAttribute('stroke-width','4'); p.setAttribute('stroke','#000'); }
+}
+function bindMelSrc(){
+  document.querySelectorAll('#melSrcSeg button').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; melSrc=b.dataset.k; melView.from=null; melView.to=null; renderMelody(); }; });
 }
 function bindMel(){
   var f=$('#melFrom'), t=$('#melTo'), al=$('#melAll');
   if(f) f.onclick=function(){ melView.from=audio.src?audio.currentTime:null; if(melView.to!==null && melView.to<=melView.from) melView.to=null; renderMelody(); };
   if(t) t.onclick=function(){ melView.to=audio.src?audio.currentTime:null; if(melView.from!==null && melView.to<=melView.from) melView.from=null; renderMelody(); };
   if(al) al.onclick=function(){ melView.from=null; melView.to=null; renderMelody(); };
-  document.querySelectorAll('#melBox .mn').forEach(function(g){ g.onclick=function(e){ e.stopPropagation(); var n=melCache[+g.dataset.ni]; if(n) pluck(n.m); }; });
+  document.querySelectorAll('#melBox .mn').forEach(function(g){ g.onclick=function(e){ e.stopPropagation(); var n=melCache[+g.dataset.ni]; if(n){ pluck(n.m); showNeck(+g.dataset.ni); } }; });
   document.querySelectorAll('#melBox .melrow').forEach(function(rw){ rw.onclick=function(){ if(audio.src){ audio.currentTime=+rw.dataset.a; if(audio.paused) playPause(); } }; });
 }
 var pctx=null;
@@ -2702,11 +2953,10 @@ function pluck(m){
 }
 function followMelody(force){
   if(curTab!=='mel' || !melCache || !audio.src) return;
-  var t=audio.currentTime, idx=-1;
+  var t=nowT(), idx=-1;
   for(var i=0;i<melCache.length;i++){ if(melCache[i].s<=t+0.02) idx=i; else break; }
   if(idx>=0 && t>melCache[idx].e+0.15) idx=-1;
   if(idx===lastNote && !force) return; lastNote=idx;
-  document.querySelectorAll('#melBox .halo.on').forEach(function(e){ e.classList.remove('on'); e.setAttribute('opacity','0'); });
   document.querySelectorAll('#melBox .melrow.cur').forEach(function(e){ e.classList.remove('cur'); e.style.background=''; });
   // current row follows the playback even between notes
   var rowsEl=document.querySelectorAll('#melBox .melrow'), rowEl=null;
@@ -2714,9 +2964,45 @@ function followMelody(force){
   if(rowEl){ rowEl.classList.add('cur'); rowEl.style.background='#fff9db';
     if(!audio.paused){ var pn=$('#p-mel'), top=rowEl.offsetTop-pn.offsetTop-pn.clientHeight*0.2; if(Math.abs(pn.scrollTop-top)>40) pn.scrollTo({top:Math.max(0,top), behavior:'smooth'}); } }
   if(idx<0) return;
-  var g=document.querySelector('#melBox .mn[data-ni="'+idx+'"] .halo');
-  if(g){ g.classList.add('on'); g.setAttribute('opacity','.85'); }
+  showNeck(idx);
 }
+
+// ---------- the results page fits the screen (no scrolling on a computer) ----------
+function fitScreen(){
+  if(!document.body.classList.contains('inres')) return;
+  var wide=window.innerWidth>900, pans=document.querySelectorAll('#results .panel'), lc=$('#results .leftcol');
+  if(!wide){ pans.forEach(function(p){ p.style.maxHeight=''; p.style.height=''; }); if(lc) lc.style.maxHeight=''; return; }
+  var rc=$('#results .rightcol'); if(!rc) return;
+  var top=rc.getBoundingClientRect().top+window.scrollY, tabsH=$('#tabs').offsetHeight;
+  var h=Math.max(260, window.innerHeight-top-tabsH-56);
+  pans.forEach(function(p){ p.style.maxHeight=h+'px'; p.style.height=h+'px'; });
+  if(lc){ lc.style.maxHeight=(h+tabsH+10)+'px'; lc.style.overflowY='auto'; }
+}
+window.addEventListener('resize', fitScreen);
+
+// ---------- use without internet ----------
+var BIG=['btc-model.js','ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','vocals.fp16.onnx','accompaniment.fp16.onnx'];
+function offlineState(){
+  var card=$('#offCard'); if(!card) return;
+  if(!('caches' in window) || location.protocol.indexOf('http')!==0){ card.classList.add('hidden'); return; }
+  caches.open('akordes-big').then(function(c){ return Promise.all(BIG.map(function(u){ return c.match(new URL(u, location.href).href); })); }).then(function(ms){
+    var have=ms.filter(Boolean).length; card.classList.remove('hidden');
+    if(have===BIG.length){ $('#offTxt').innerHTML=LG('✅ <b>Έτοιμο και χωρίς ίντερνετ.</b> Αρχεία, μικρόφωνο, στίχοι, νότες και τα αποθηκευμένα τραγούδια δουλεύουν χωρίς σύνδεση (το YouTube θέλει ίντερνετ).','✅ <b>Ready without internet.</b> Files, microphone, lyrics, notes and saved songs work offline (YouTube needs internet).'); $('#offBtn').classList.add('hidden'); }
+    else { $('#offTxt').innerHTML=LG('📶 Για να δουλεύει το πρόγραμμα <b>και χωρίς ίντερνετ</b>, κατέβασε μία φορά τα αρχεία της τεχνητής νοημοσύνης (περίπου 60 MB).','📶 To use the program <b>without internet</b>, download the AI files once (about 60 MB).'); $('#offBtn').classList.remove('hidden'); }
+  }).catch(function(){ card.classList.add('hidden'); });
+}
+$('#offBtn').onclick=function(){
+  var btn=this; btn.disabled=true; $('#offBar').classList.remove('hidden'); var done=0;
+  caches.open('akordes-big').then(function(c){
+    return BIG.reduce(function(p,u){ return p.then(function(){
+      var url=new URL(u, location.href).href;
+      return c.match(url).then(function(m){ if(m) return; return fetch(url,{cache:'reload'}).then(function(r){ if(!r.ok) throw new Error(u); return c.put(url, r); }); })
+        .then(function(){ done++; $('#offBar div').style.width=Math.round(100*done/BIG.length)+'%'; });
+    }); }, Promise.resolve());
+  }).then(function(){ btn.disabled=false; $('#offBar').classList.add('hidden'); offlineState(); })
+    .catch(function(){ btn.disabled=false; $('#offTxt').innerHTML=LG('Δεν τελείωσε το κατέβασμα. Έλεγξε το ίντερνετ και ξαναπάτα.','The download did not finish. Check the internet and press again.'); });
+};
+offlineState();
 
 // ---------- live listening ----------
 var live=null;
@@ -2831,6 +3117,15 @@ function startLive(kind){
     stream.getTracks().forEach(function(t){ t.onended=function(){ if(live) stopLive(true); }; });
     $('#tabHelp').classList.add('hidden'); $('#micHelp').classList.add('hidden'); $('#live').classList.remove('hidden');
     if(kind==='yt'){ $('#ytAsk').classList.add('hidden'); live.t0=Date.now(); ytStart(); }
+    try{
+      if(window.MediaRecorder){
+        var mts=['audio/webm;codecs=opus','audio/webm','audio/mp4'].filter(function(t){ return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); });
+        var Lv=live; Lv.recChunks=[];
+        Lv.rec=new MediaRecorder(new MediaStream(stream.getAudioTracks()), mts.length?{mimeType:mts[0], audioBitsPerSecond:160000}:{});
+        Lv.rec.ondataavailable=function(e){ if(e.data && e.data.size) Lv.recChunks.push(e.data); };
+        Lv.rec.start(1000);
+      }
+    }catch(e){ if(live) live.rec=null; }
     $('#liveHist').innerHTML=''; $('#liveKey').textContent='—';
     $('#liveChord').style.background=colorOf(null); $('#liveChord').style.color='#fff'; $('#liveChord').innerHTML='<div class="nm">…</div><div class="gr">'+LG('Περιμένω μουσική','Waiting for music')+'</div>'; $('#liveDiag').innerHTML='';
     live.timer=setInterval(function(){
@@ -2864,6 +3159,10 @@ $('#stopBtn').onclick=function(){ stopLive(true); };
 function stopLive(analyze){
   var L=live; if(!L) return; live=null;
   clearInterval(L.timer);
+  state.pendingBlob=null;
+  if(L.rec && L.rec.state!=='inactive'){
+    state.pendingBlob=new Promise(function(ok){ L.rec.onstop=function(){ ok(new Blob(L.recChunks, {type:L.rec.mimeType||'audio/webm'})); }; try{ L.rec.stop(); }catch(e){ ok(null); } setTimeout(function(){ ok(null); }, 5000); });
+  }
   try{ L.proc.disconnect(); }catch(e){}
   L.stream.getTracks().forEach(function(t){ t.onended=null; t.stop(); });
   try{ L.ctx.close(); }catch(e){}
@@ -2891,8 +3190,7 @@ function stereoFromLive(L){
   if(!L.stLen) return Promise.reject(new Error('no stereo'));
   var n=L.stLen, a=new Float32Array(n), b=new Float32Array(n), o=0;
   L.stL.forEach(function(c,i){ a.set(c,o); b.set(L.stR[i],o); o+=c.length; });
-  var st=0, thr=0.003; while(st<n-L.nat && Math.abs(a[st])+Math.abs(b[st])<thr) st++;
-  st=Math.max(0, st-Math.round(L.nat*0.2)); if(st>0){ a=a.subarray(st); b=b.subarray(st); n=a.length; }
+
   var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext, tmp=new OAC(2, Math.max(1,n), L.nat), ab=tmp.createBuffer(2, n, L.nat);
   ab.getChannelData(0).set(a); ab.getChannelData(1).set(b);
   return toStereo44(ab).then(function(s44){ return toMono22k(ab).then(function(m){ return {st44:s44, mono:m}; }); });
