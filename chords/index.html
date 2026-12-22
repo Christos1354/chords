@@ -168,6 +168,20 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1rem;padding:12px;bo
 #p-sheet .tile .t{font-size:.45rem}
 #p-sheet .tile.cur{transform:scale(1.15)}
 .tabs{align-items:center}
+.gbox{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;padding:8px 10px;background:#f6efe2;border-radius:14px}
+.gbox details{flex:1 1 auto}.gbox details[open]{flex-basis:100%}.gbox summary{cursor:pointer;font-weight:700;font-size:.85rem;padding:8px 4px}
+.gbox2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.gbox label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem}
+.gbox select{font:inherit;font-weight:600;padding:8px 10px;border:2px solid var(--accent);border-radius:12px;background:#fff;color:var(--ink);max-width:270px;min-height:44px}
+.gbox #gMsg{flex-basis:100%;font-size:.8rem}.gbox #gMsg:empty{display:none}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.barc{border:2px solid var(--line);border-radius:12px;padding:3px 5px 5px;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
+.barc small{display:block;font-size:.65rem;color:var(--soft);line-height:1.25}
+.barc span{display:flex;gap:3px}
+.barc b{flex:1;min-width:0;border-radius:8px;text-align:center;padding:5px 0;font-size:1.05rem;line-height:1.1}
+.barc.cur{border-color:#111;box-shadow:0 0 0 2px #111}
+.barcnt{font-weight:700;margin:0 0 8px;font-size:.95rem}
+@media (max-width:600px){.gbox label{flex:1 1 100%;min-width:0}.gbox label span{flex:0 0 5em}.gbox select{flex:1;min-width:0;max-width:none;width:0}.barc b{font-size:.9rem}}
 .tabplay{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-variant-numeric:tabular-nums}
 .tabplay button{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;padding:0}
 @media (min-width:901px){
@@ -249,7 +263,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </head>
 <body>
 <header>
-  <h1 data-en="🎸 Chords <small>Give me a song — I find the guitar chords for you · <b>Version 16/12/2026 15:23</b></small>">🎸 Συγχορδίες <small>Βάλε ένα τραγούδι — σου βγάζω τις συγχορδίες για την κιθάρα · <b>Έκδοση 16/12/2026 15:23</b></small></h1>
+  <h1 data-en="🎸 Chords <small>Give me a song — I find the guitar chords for you · <b>Version 22/12/2026 16:30</b></small>">🎸 Συγχορδίες <small>Βάλε ένα τραγούδι — σου βγάζω τις συγχορδίες για την κιθάρα · <b>Έκδοση 22/12/2026 16:30</b></small></h1>
   <button class="hbtn" id="fsDown" title="Μικρότερα γράμματα" data-en-title="Smaller letters">A−</button>
   <button class="hbtn" id="fsUp" title="Μεγαλύτερα γράμματα" data-en-title="Bigger letters">A+</button>
   <button class="hbtn" id="homeBtn" data-en="🏠 Home">🏠 Αρχή</button>
@@ -266,6 +280,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <button data-m="basic" data-en="Few (the basic ones)">Λίγες (οι βασικές)</button>
         <button data-m="simple" data-en="Simple">Απλές</button>
         <button data-m="full" data-en="All (7, maj7, sus…)">Όλες (7, maj7, sus…)</button>
+        <button data-m="guide" data-en="By rhythm and mode">Με ρυθμό και δρόμο</button>
       </div>
     </div>
   </div>
@@ -409,7 +424,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="ctl"><span class="lbl" data-en="Capo">Καποτάστο</span><button class="pm" id="capoM">−</button><span class="v" id="capoV">0</span><button class="pm" id="capoP">+</button></div>
       <button class="mid" id="capoBest" data-en="🪄 Easy capo">🪄 Εύκολο καποτάστο</button>
       <div class="ctl"><span class="lbl" data-en="Key shift">Τόνος</span><button class="pm" id="trM">−</button><span class="v" id="trV">0</span><button class="pm" id="trP">+</button></div>
-      <div class="seg" id="modeSeg2"><button data-m="basic" data-en="Few">Λίγες</button><button data-m="simple" data-en="Simple">Απλές</button><button data-m="full" data-en="All">Όλες</button></div>
+      <div class="seg" id="modeSeg2"><button data-m="basic" data-en="Few">Λίγες</button><button data-m="simple" data-en="Simple">Απλές</button><button data-m="full" data-en="All">Όλες</button><button data-m="guide" data-en="Rhythm &amp; mode">Με ρυθμό και δρόμο</button></div>
     </div>
     <div id="capoMsg" style="margin-top:8px;font-size:.95rem"></div>
   </div>
@@ -430,7 +445,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
       <div class="panel" id="p-lyr"><div id="lyrBox"></div></div>
       <div class="panel hidden" id="p-sheet">
-        <p class="muted noprint" style="font-size:.8rem;margin:0 0 10px" data-en="Press a chord to jump to that point.">Πάτα μια συγχορδία για να πας σε εκείνο το σημείο.</p>
+        <div id="guideBox" class="gbox hidden noprint">
+          <label><span data-en="Rhythm">Ρυθμός</span><select id="gRh"></select></label>
+          <label><span data-en="Mode">Δρόμος</span><select id="gDr"></select></label>
+          <button class="mid hidden" id="gAgain" data-en="👂 Listen again">👂 Ξανάκουσέ το</button>
+          <details id="gMore"><summary data-en="Corrections">Διορθώσεις</summary><div class="gbox2">
+            <label><span data-en="Base note">Βάση</span><select id="gTo"></select></label>
+            <label><span data-en="Bar length">Μέτρο</span><select id="gMu"></select></label>
+            <div class="ctl"><span class="lbl" data-en="Bar start">Αρχή μέτρου</span><button class="pm" id="gSm" title="Νωρίτερα" data-en-title="Earlier">◀</button><span class="v" id="gSv">0</span><button class="pm" id="gSp" title="Αργότερα" data-en-title="Later">▶</button></div>
+          </div></details>
+          <div id="gMsg" class="muted"></div>
+        </div>
+        <p id="sheetHint" class="muted noprint" style="font-size:.8rem;margin:0 0 10px" data-en="Press a chord to jump to that point.">Πάτα μια συγχορδία για να πας σε εκείνο το σημείο.</p>
         <div class="sheet" id="sheet"></div>
       </div>
       <div class="panel hidden" id="p-diags"><div class="diags" id="diags"></div></div>
@@ -714,6 +740,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     return a[a.length >> 1];
   }
 
+  // onset strength on a time axis that starts at 0 (used by the rhythm guide)
+  function env0(env, n, hop, sr) { var sh = Math.round(n / 2 / hop), o = new Float64Array(env.length + sh); for (var i = 1; i < env.length; i++) o[i + sh] = env[i]; return o; }
   // ---------- onset envelope + beat tracking (Ellis 2007 dynamic programming) ----------
   function beatTrack(signal, sr) {
     var n = 1024, hop = 256, fft = getFFT(n), mag = new Float64Array(n / 2 + 1);
@@ -769,7 +797,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var beats = [];
     for (f = last; f >= 0; f = back[f]) { beats.push(f); if (back[f] < 0) break; }
     beats.reverse();
-    return { beats: beats.map(function (b) { return (b * hop + n / 2) / sr; }), bpm: 60 * fps / period };
+    return { beats: beats.map(function (b) { return (b * hop + n / 2) / sr; }), bpm: 60 * fps / period, env: env0(env, n, hop, sr), fps: fps };
   }
 
 
@@ -1002,7 +1030,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           onProgress(1);
           var lv = opts.level || (opts.simple === undefined ? 'basic' : (opts.simple ? 'simple' : 'full'));
           return {
-            levels: levels, segments: levels[lv], level: lv, key: key, tuning: tuning, bpm: bt.bpm, beats: bt.beats,
+            levels: levels, segments: levels[lv], level: lv, key: key, tuning: tuning, bpm: bt.bpm, beats: bt.beats, env: opts.keepEnv ? bt.env : undefined, envFps: bt.fps,
             duration: dur, flats: usesFlats(key), simple: lv !== 'full'
           };
         });
@@ -1231,6 +1259,204 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ChordEngine = api;
 })(this);
 
+</script>
+<script>
+/* 22-12-2026: Οδηγός ρυθμού και δρόμου.
+   Ο χρήστης λέει (ή αφήνει αυτόματα) τον ρυθμό και τον δρόμο· εδώ βρίσκονται τα μέτρα και μπαίνουν μία ή δύο συγχορδίες στο καθένα.
+   Δεν ξαναακούει το τραγούδι: δουλεύει με μια μικρή περίληψη (gd) που κρατιέται μαζί του. */
+(function (root) {
+  'use strict';
+  // n: χτύποι του μέτρου, w: πόσο τονίζεται ο καθένας, sp: πού μπορεί να αλλάξει συγχορδία, T: διάρκεια μέτρου σε δευτερόλεπτα [από, συνήθης, ως]
+  var RH = {
+    '4/4': { n: 8, w: [1.4, 0, 1, 0, 1.1, 0, 1, 0], sp: [4], T: [1.3, 2.1, 3.6], g: 'Τέσσερα τέταρτα (4/4)', e: 'Four-four (4/4)', c: '1 · 2 · 3 · 4' },
+    '2/4': { n: 4, w: [1.3, 0.3, 1, 0.3], sp: [], T: [0.7, 1.1, 1.9], g: 'Χασάπικο, χασαποσέρβικο (2/4)', e: 'Hasapiko (2/4)', c: '1 · 2' },
+    '3/4': { n: 6, w: [1.4, 0, 0.9, 0, 0.9, 0], sp: [], T: [0.9, 1.7, 3.2], g: 'Βαλς (3/4)', e: 'Waltz (3/4)', c: '1 · 2 · 3' },
+    '7/8': { n: 7, w: [1.4, 0, 0.5, 1.1, 0.2, 1.1, 0.2], sp: [3], T: [1.2, 1.8, 2.9], g: 'Καλαματιανός (7/8)', e: 'Kalamatianos (7/8)', c: '1-2-3 · 1-2 · 1-2' },
+    '9/8': { n: 9, w: [1.4, 0.7, 0.9, 0.7, 1.1, 0.7, 1, 0.9, 0.8], sp: [4, 6], T: [3.4, 5.6, 9.5], g: 'Ζεϊμπέκικο (9/8)', e: 'Zeibekiko (9/8)', c: '1-2 · 3-4 · 5-6 · 7-8-9' },
+    '9/8k': { n: 9, w: [1.4, 0.2, 1, 0.2, 1, 0.2, 1.1, 0.4, 0.4], sp: [4, 6], T: [1.4, 2.2, 3.3], g: 'Καρσιλαμάς (γρήγορα 9/8)', e: 'Karsilamas (fast 9/8)', c: '1-2 · 1-2 · 1-2 · 1-2-3' },
+    '8/8t': { n: 8, w: [1.4, 0.4, 0.2, 0.9, 1.1, 0.2, 1, 0.2], sp: [4], T: [1.5, 2.2, 3.4], g: 'Τσιφτετέλι (8/8)', e: 'Tsifteteli (8/8)', c: '1-2-3-4 · 5-6 · 7-8' },
+    '8/8s': { n: 8, w: [1.4, 0.1, 0.2, 1.1, 0.1, 0.2, 1.1, 0.2], sp: [4], T: [1.2, 1.9, 3], g: 'Συρτός, μπάλος (3-3-2)', e: 'Syrtos (3-3-2)', c: '1-2-3 · 1-2-3 · 1-2' }
+  };
+  // κάθε δρόμος: [απόσταση από τη βάση, 0 ματζόρε / 1 μινόρε, βάρος]
+  var DR = {
+    maj: { g: 'Ματζόρε', e: 'Major', m: 'maj', c: [[0, 0, 1], [5, 0, .7], [7, 0, .8], [2, 1, .4], [9, 1, .45], [4, 1, .25], [2, 0, .15], [10, 0, .1]] },
+    min: { g: 'Μινόρε', e: 'Minor', m: 'min', c: [[0, 1, 1], [5, 1, .75], [7, 0, .8], [3, 0, .45], [8, 0, .45], [10, 0, .45], [7, 1, .1]] },
+    hij: { g: 'Χιτζάζ', e: 'Hijaz', m: 'maj', c: [[0, 0, 1], [1, 0, .85], [5, 1, .75], [10, 1, .7], [3, 0, .2], [8, 0, .25]] },
+    hka: { g: 'Χιτζασκιάρ', e: 'Hijazkiar', m: 'maj', c: [[0, 0, 1], [1, 0, .85], [5, 1, .75], [4, 1, .25], [8, 0, .2]] },
+    ous: { g: 'Ουσάκ', e: 'Ousak', m: 'min', c: [[0, 1, 1], [10, 1, .75], [1, 0, .75], [5, 1, .5], [3, 0, .5], [8, 0, .3], [10, 0, .15]] },
+    nia: { g: 'Νιαβέντι', e: 'Niavendi', m: 'min', c: [[0, 1, 1], [7, 0, .85], [8, 0, .5], [2, 0, .3], [5, 1, .3], [3, 0, .2]] }
+  };
+  var A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', EH = 25, ST = 0.2, LO = -6.2;
+  function enc(v, lo, hi) { return A[Math.max(0, Math.min(61, Math.round(61 * (v - lo) / (hi - lo))))]; }
+  function dec(s, i, lo, hi) { return lo + (hi - lo) * A.indexOf(s[i]) / 61; }
+
+  // ---------- η μικρή περίληψη: ένταση χτυπημάτων και πιθανότητα κάθε συγχορδίας ----------
+  function pack(env, fps, mm, unit, dur) {
+    var nE = Math.floor(dur * EH), e = '', i, j, all = [], v = new Float64Array(nE);
+    for (i = 0; i < nE; i++) {
+      var a = Math.floor(i / EH * fps), b = Math.max(a + 1, Math.floor((i + 1) / EH * fps)), m = 0;
+      for (j = a; j < b && j < env.length; j++) if (env[j] > m) m = env[j];
+      v[i] = m; if (m > 0) all.push(m);
+    }
+    all.sort(function (x, y) { return x - y; }); var top = all[Math.floor(all.length * .97)] || 1;
+    for (i = 0; i < nE; i++) e += enc(Math.sqrt(Math.min(1, v[i] / top)), 0, 1);
+    var nC = Math.floor(dur / ST), c = '';
+    for (i = 0; i < nC; i++) {
+      var f0 = Math.floor(i * ST / unit), f1 = Math.max(f0 + 1, Math.floor((i + 1) * ST / unit));
+      for (var k = 0; k < 25; k++) { var s = 0, q = 0; for (j = f0; j < f1 && j < mm.length; j++) { s += Math.log(mm[j][k] + 1e-3); q++; } c += enc(q ? s / q : LO, LO, 0); }
+    }
+    return { e: e, c: c, d: dur };
+  }
+  function unpack(gd) {
+    if (gd._u) return gd._u;
+    var i, k, e = new Float64Array(gd.e.length), nC = Math.floor(gd.c.length / 25), C = [], mean = 0, sd = 0;
+    for (i = 0; i < e.length; i++) { e[i] = dec(gd.e, i, 0, 1); mean += e[i]; }
+    mean /= e.length || 1; for (i = 0; i < e.length; i++) { e[i] -= mean; sd += e[i] * e[i]; } sd = Math.sqrt(sd / (e.length || 1)) || 1;
+    for (i = 0; i < e.length; i++) e[i] /= sd;
+    // αθροίσματα, για να βγαίνει γρήγορα ο μέσος όρος κάθε κομματιού
+    C.push(new Float64Array(25));
+    for (i = 0; i < nC; i++) { var r = new Float64Array(25); for (k = 0; k < 25; k++) r[k] = C[i][k] + dec(gd.c, i * 25 + k, LO, 0); C.push(r); }
+    // πόσο αλλάζει η συγχορδία σε κάθε στιγμή
+    var ch = new Float64Array(e.length), P = [];
+    for (i = 0; i < nC; i++) { var p = new Float64Array(25), s = 0; for (k = 0; k < 25; k++) { p[k] = Math.exp(dec(gd.c, i * 25 + k, LO, 0)); s += p[k]; } for (k = 0; k < 25; k++) p[k] /= s; P.push(p); }
+    var cd = new Float64Array(nC + 1), H = 4;
+    for (i = H; i + H <= nC; i++) { var a = 0; for (k = 0; k < 25; k++) { var l = 0, q = 0; for (var h = 0; h < H; h++) { l += P[i - 1 - h][k]; q += P[i + h][k]; } a += Math.abs(l - q) / H; } cd[i] = a / 2; }
+    for (i = 0; i < e.length; i++) { var x = i / EH / ST, u = Math.floor(x), w = x - u; ch[i] = (cd[u] || 0) * (1 - w) + (cd[Math.min(nC, u + 1)] || 0) * w; }
+    var u2 = { e: e, C: C, nC: nC, ch: ch, d: gd.d };
+    try { Object.defineProperty(gd, '_u', { value: u2, enumerable: false, configurable: true }); } catch (er) {}
+    return u2;
+  }
+
+  // ---------- μέτρα ----------
+  function at(e, x) { var i = Math.round(x), m = -9; for (var j = i - 1; j <= i + 1; j++) if (j >= 0 && j < e.length && e[j] > m) m = e[j]; return m < -8 ? 0 : m; }
+  function local(u, R, T) { // πόσο μοιάζει με αρχή μέτρου διάρκειας T κάθε στιγμή
+    var n = u.e.length, out = new Float64Array(n), mw = 0, i, q, N = R.n, nw = 0;
+    for (q = 0; q < N; q++) mw += R.w[q]; mw /= N;
+    for (q = 0; q < N; q++) nw += Math.abs(R.w[q] - mw * .6);
+    var step = T * EH / N;
+    for (i = 0; i < n; i++) {
+      var s = 0; for (q = 0; q < N; q++) s += (R.w[q] - mw * .6) * at(u.e, i + q * step);
+      out[i] = s / nw + 1.6 * u.ch[i];
+      for (q = 0; q < R.sp.length; q++) out[i] += .25 * at(u.ch, i + R.sp[q] * step);
+    }
+    return out;
+  }
+  function track(u, R, T) {
+    var n = u.e.length, L = local(u, R, T), P = T * EH, S = new Float64Array(n), B = new Int32Array(n), i, j, lo = Math.round(P * .92), hi = Math.round(P * 1.08);
+    for (i = 0; i < n; i++) {
+      var b = -1e9, bi = -1;
+      for (j = Math.max(0, i - hi); j <= i - lo; j++) { var r = (i - j) / P - 1, v = S[j] - 90 * r * r; if (v > b) { b = v; bi = j; } }
+      if (bi < 0 || b < 0 && i < P) { S[i] = L[i]; B[i] = -1; } else { S[i] = L[i] + b; B[i] = bi; }
+    }
+    var e = Math.max(0, n - Math.round(P)), k = e; for (i = e; i < n; i++) if (S[i] > S[k]) k = i;
+    var bars = []; for (i = k; i >= 0; i = B[i]) { bars.push(i / EH); if (B[i] < 0) break; }
+    bars.reverse();
+    return { bars: bars, score: S[k] / Math.max(1, n / P) };
+  }
+  function autoc(e, lag) { var a = Math.floor(lag), w = lag - a, s = 0, n = e.length - a - 1; for (var i = 0; i < n; i++) s += e[i] * (e[i + a] * (1 - w) + e[i + a + 1] * w); return n > 0 ? s / n : 0; }
+  function findBars(u, name) {
+    var R = RH[name], c = [], T, mc = 0, i;
+    for (i = 0; i < u.ch.length; i++) mc += u.ch[i]; mc /= u.ch.length || 1;
+    var z = new Float64Array(u.ch.length); for (i = 0; i < z.length; i++) z[i] = u.ch[i] - mc;
+    var zv = 0; for (i = 0; i < z.length; i++) zv += z[i] * z[i]; zv = zv / (z.length || 1) || 1;
+    for (T = R.T[0]; T <= R.T[2]; T *= 1.008) {
+      if (T * 3 > u.d) break;
+      var x = T * EH, pr = Math.log(T / R.T[1]) / Math.log(2);
+      c.push({ T: T, v: autoc(u.e, x) + .5 * autoc(u.e, 2 * x) + .7 * autoc(u.e, x / R.n) + .5 * autoc(z, x) / zv - .22 * pr * pr });
+    }
+    if (!c.length) return null;
+    // οι καλύτερες υποψήφιες διάρκειες, μακριά η μία από την άλλη
+    c.sort(function (a, b) { return b.v - a.v; });
+    var top = []; c.forEach(function (q) { if (top.length < 7 && top.every(function (t) { return Math.abs(Math.log(t.T / q.T)) > .035; })) top.push(q); });
+    var best = null;
+    top.forEach(function (q) { var r = track(u, R, q.T), pr = Math.log(q.T / R.T[1]) / Math.log(2); r.T = q.T; r.v = r.score + .8 * q.v - .15 * pr * pr; if (!best || r.v > best.v) best = r; });
+    return best;
+  }
+
+  // ---------- συγχορδίες ----------
+  function seg(u, a, b) { // μέση πιθανότητα κάθε συγχορδίας από a ως b (λίγο μέσα από τις άκρες)
+    var m = Math.min(.12, (b - a) * .1); a += m; b -= m * .5;
+    var i = Math.max(0, Math.min(u.nC - 1, Math.round(a / ST))), j = Math.max(i + 1, Math.min(u.nC, Math.round(b / ST))), r = new Float64Array(25);
+    for (var k = 0; k < 25; k++) r[k] = (u.C[j][k] - u.C[i][k]) / (j - i);
+    return r;
+  }
+  function weights(d, t) { var w = new Float64Array(25); w.fill(-1.15); DR[d].c.forEach(function (x) { w[((t + x[0]) % 12) * 2 + x[1]] = .55 * x[2]; }); w[24] = -.5; return w; }
+  function findRoad(u, bars, d0, t0) {
+    var E = [], i, k; for (i = 0; i + 1 < bars.length; i++) { var h = (bars[i] + bars[i + 1]) / 2; E.push(seg(u, bars[i], h)); E.push(seg(u, h, bars[i + 1])); }
+    var lab = E.map(function (e) { var b = 0; for (k = 1; k < 24; k++) if (e[k] > e[b]) b = k; return e[24] > e[b] ? 24 : b; });
+    var lastC = 24; for (i = lab.length - 1; i >= 0 && i > lab.length - 7; i--) if (lab[i] < 24) { lastC = lab[i]; break; }
+    var best = null, prior = { maj: .02, min: .03, hij: 0, hka: -.05, ous: -.03, nia: -.04 };
+    Object.keys(DR).forEach(function (d) {
+      if (d0 && d !== d0) return;
+      for (var t = 0; t < 12; t++) {
+        if (t0 != null && t !== t0) continue;
+        var w = weights(d, t), s = 0, home = t * 2 + (DR[d].m === 'min' ? 1 : 0), hm = 0, op = 0;
+        E.forEach(function (e, q) { var b = -99; for (k = 0; k < 25; k++) if (e[k] * .5 + w[k] > b) b = e[k] * .5 + w[k]; s += b; if (lab[q] === home) hm++; });
+        for (i = 1; i < lab.length; i++) if (lab[i] === home && lab[i - 1] !== home && lab[i - 1] < 24) op++;
+        s = s / (E.length || 1) + .35 * hm / (lab.length || 1) + (lastC === home ? .12 : 0) + (lab[0] === home || lab[1] === home ? .04 : 0) + prior[d];
+        if (!best || s > best.s) best = { s: s, d: d, t: t };
+      }
+    });
+    return best;
+  }
+  function chordsFor(u, bars, name, d, t) {
+    var R = RH[name], w = weights(d, t), K = 25, n = bars.length - 1, i, k, a, b, KAP = 1.15, SPLIT = .75, SW = .22;
+    var opt = []; // για κάθε μέτρο: καλύτερο κόστος με πρώτη a και τελευταία b
+    for (i = 0; i < n; i++) {
+      var s0 = bars[i], len = bars[i + 1] - s0, e = seg(u, s0, s0 + len), M = {}, one = new Float64Array(K), two = [];
+      for (k = 0; k < K; k++) one[k] = KAP * e[k] + w[k];
+      R.sp.forEach(function (sp) {
+        var f = sp / R.n, x = seg(u, s0, s0 + f * len), y = seg(u, s0 + f * len, s0 + len);
+        two.push({ f: f, x: x.map(function (v, q) { return f * (KAP * v + w[q]); }), y: y.map(function (v, q) { return (1 - f) * (KAP * v + w[q]); }) });
+      });
+      opt.push({ one: one, two: two });
+    }
+    var D = new Float64Array(K), bp = [];
+    for (i = 0; i < n; i++) {
+      var o = opt[i], In = new Float64Array(K), from = new Int32Array(K), bm = 0;
+      if (i) for (k = 1; k < K; k++) if (D[k] > D[bm]) bm = k;
+      for (k = 0; k < K; k++) { if (!i || D[k] >= D[bm] - SW) { In[k] = i ? D[k] : 0; from[k] = k; } else { In[k] = D[bm] - SW; from[k] = bm; } }
+      var nd = new Float64Array(K), row = new Array(K);
+      for (k = 0; k < K; k++) { nd[k] = In[k] + o.one[k]; row[k] = { p: from[k], a: k, f: 0 }; }
+      o.two.forEach(function (q) {
+        var m = 0; for (a = 1; a < K; a++) if (In[a] + q.x[a] > In[m] + q.x[m]) m = a;
+        for (b = 0; b < K; b++) { if (b === m) continue; var v = In[m] + q.x[m] + q.y[b] - SPLIT * Math.min(1, 2.2 / (bars[i + 1] - bars[i])); if (v > nd[b]) { nd[b] = v; row[b] = { p: from[m], a: m, f: q.f }; } }
+      });
+      D = nd; bp.push(row);
+    }
+    var st = 0; for (k = 1; k < K; k++) if (D[k] > D[st]) st = k;
+    var out = new Array(n);
+    for (i = n - 1; i >= 0; i--) { var r = bp[i][st], S = bars[i], Eb = bars[i + 1]; out[i] = { start: S, end: Eb, c: r.f ? [[S, S + r.f * (Eb - S), r.a], [S + r.f * (Eb - S), Eb, st]] : [[S, Eb, st]] }; st = r.p; }
+    return out;
+  }
+  function toCh(k) { return k >= 24 ? null : { root: k >> 1, type: k & 1 ? 'min' : 'maj' }; }
+
+  // o: {rh, dr, ton, shift (πόσους χτύπους να μετακινηθεί η αρχή), mul (0.5 / 1 / 2)}
+  function run(gd, o) {
+    o = o || {}; var u = unpack(gd), name = o.rh && RH[o.rh] ? o.rh : '', f = null;
+    if (!name) {
+      var pri = { '4/4': .1, '3/4': -.05, '7/8': 0, '9/8': -.9, '8/8t': -.25, '8/8s': -.1 };
+      Object.keys(pri).forEach(function (q) { var r = findBars(u, q); if (r && (!f || r.v + pri[q] > f.v)) { r.v += pri[q]; f = r; name = q; } });
+    } else f = findBars(u, name);
+    if (!f || f.bars.length < 2) return null;
+    var B = f.bars, R = RH[name], i;
+    if (o.mul === .5) { var h = []; for (i = 0; i + 1 < B.length; i++) { h.push(B[i]); h.push((B[i] + B[i + 1]) / 2); } h.push(B[B.length - 1]); B = h; }
+    if (o.mul === 2) B = B.filter(function (x, q) { return q % 2 === 0; });
+    var sh = o.shift || 0; if (sh) { var un = (B[B.length - 1] - B[0]) / (B.length - 1) / R.n; B = B.map(function (x) { return x + sh * un; }); }
+    var T = (B[B.length - 1] - B[0]) / Math.max(1, B.length - 1);
+    B = B.filter(function (x) { return x >= -.05 && x < u.d; });
+    while (B[0] - T > -.2) B.unshift(Math.max(0, B[0] - T));
+    while (B[B.length - 1] + T * 1.02 < u.d) B.push(B[B.length - 1] + T);
+    if (u.d - B[B.length - 1] > .35 * T) B.push(u.d);
+    if (B.length < 2) return null;
+    var rd = findRoad(u, B, o.dr && DR[o.dr] ? o.dr : '', o.ton != null && o.ton !== '' ? +o.ton : null);
+    var bars = chordsFor(u, B, name, rd.d, rd.t), segs = [];
+    if (B[0] > .3) segs.push({ start: 0, end: B[0], chord: null });
+    bars.forEach(function (b) { b.c = b.c.map(function (x) { var c = toCh(x[2]), l = segs[segs.length - 1]; if (l && (l.chord ? c && l.chord.root === c.root && l.chord.type === c.type : !c)) l.end = x[1]; else segs.push({ start: x[0], end: x[1], chord: c }); return { start: x[0], end: x[1], chord: c }; }); });
+    return { rh: name, dr: rd.d, ton: rd.t, mode: DR[rd.d].m, T: T, bars: bars, segments: segs };
+  }
+  root.ChordGuide = { pack: pack, run: run, RH: RH, DR: DR };
+})(typeof window !== 'undefined' ? window : global);
 </script>
 <script>
 /* 23-10-2026: chord AI (BTC), lyric alignment and voice separation */
@@ -1620,7 +1846,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     opts = opts || {};
     var prog = opts.onProgress || function () {}, yieldFn = opts.yieldFn || function () { return new Promise(function (r) { setTimeout(r, 0); }); };
     var base;
-    return CE.analyzeSong(signal, { sr: 22050, level: 'simple', yieldFn: yieldFn, onProgress: function (p) { prog(0.15 * p, 'beats'); } })
+    return CE.analyzeSong(signal, { sr: 22050, level: 'simple', keepEnv: true, yieldFn: yieldFn, onProgress: function (p) { prog(0.15 * p, 'beats'); } })
       .then(function (b) {
         base = b;
         var tune = Math.abs(b.tuning) > 12 ? b.tuning : 0;
@@ -1636,7 +1862,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         var level = opts.level || 'basic';
         return {
           levels: levels, segments: levels[level], level: level, key: key, tuning: base.tuning, bpm: base.bpm, beats: base.beats,
-          duration: base.duration, flats: CE.usesFlats(key), simple: level !== 'full', engine: 'ai'
+          duration: base.duration, flats: CE.usesFlats(key), simple: level !== 'full', engine: 'ai',
+          gd: root.ChordGuide ? root.ChordGuide.pack(base.env, base.envFps, lv.mm, BTC.UNIT, base.duration) : null
         };
       });
   }
@@ -2084,18 +2311,18 @@ var EASY={}; Object.keys(OPEN).forEach(function(k){ EASY[k]=1; });
 // ---------- naming with capo/transpose ----------
 function flatsFor(shift){
   if(!state.res) return false;
-  var k=state.res.key; return CE.usesFlats({tonic:((k.tonic+shift)%12+12)%12, mode:k.mode});
+  var k=state.res.fkey||state.res.key; return CE.usesFlats({tonic:((k.tonic+shift)%12+12)%12, mode:k.mode});
 }
 function played(ch){ return CE.transpose(ch, state.trans-state.capo); }   // shape you play
 function sounding(ch){ return CE.transpose(ch, state.trans); }            // what is heard
 function nameP(ch){ return CE.chordName(played(ch), flatsFor(state.trans-state.capo)); }
 
 // ---------- mode switch ----------
-var LEVEL_NAME={basic:LG('Λίγες, βασικές συγχορδίες','Few, basic chords'), simple:LG('Απλές συγχορδίες','Simple chords'), full:LG('Όλες οι συγχορδίες','All chords')};
+var LEVEL_NAME={basic:LG('Λίγες, βασικές συγχορδίες','Few, basic chords'), simple:LG('Απλές συγχορδίες','Simple chords'), full:LG('Όλες οι συγχορδίες','All chords'), guide:LG('Συγχορδίες με οδηγό τον ρυθμό και τον δρόμο','Chords guided by rhythm and mode')};
 function paintMode(){
   document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach(function(b){
     b.classList.toggle('on', b.dataset.m===state.level);
-    var miss = state.res && !$('#results').classList.contains('hidden') && !(state.res.levels && state.res.levels[b.dataset.m]);
+    var miss = b.dataset.m!=='guide' && state.res && !$('#results').classList.contains('hidden') && !(state.res.levels && state.res.levels[b.dataset.m]);
     if(b.parentNode.id==='modeSeg2'){ b.disabled=!!miss; b.style.opacity=miss?.4:1; b.title=miss?LG('Αυτό το παλιό τραγούδι έχει μόνο ένα είδος. Ξαναβάλε το τραγούδι για να τα έχεις όλα.','This older song has only one kind. Load the song again to have them all.'):''; }
   });
 }
@@ -2104,14 +2331,77 @@ function cleanSegs(sg){ var out=[]; (sg||[]).forEach(function(x){ var ch=x.chord
   if(l && CE.sameChord(l.chord,ch)) l.end=x.end; else out.push({start:x.start,end:x.end,chord:ch}); }); if(sg && sg.barLength) out.barLength=sg.barLength; return out; }
 function applyLevel(){
   var r=state.res; if(!r || !r.levels) return;
-  var lv = r.levels[state.level] ? state.level : Object.keys(r.levels)[0];
+  if(state.level==='guide') makeGuide(r);
+  var lv = state.level==='guide' && r.guide ? 'guide' : (r.levels[state.level] ? state.level : Object.keys(r.levels)[0]);
+  if(!r.key0) r.key0=r.key;
+  if(lv==='guide'){ var g=r.guide; r.key={tonic:g.ton, mode:g.mode}; r.fkey=/hij|hka|ous/.test(g.dr)?{tonic:(g.ton+5)%12, mode:'min'}:null; r.segments=g.segments.slice(); r.level=lv; paintGuide(); return; }
+  r.key=r.key0; r.fkey=null; paintGuide();
   r.segments = lv==='full' ? r.levels[lv] : cleanSegs(r.levels[lv]); r.level = lv;
+}
+// ---------- οδηγός ρυθμού και δρόμου ----------
+var GD=window.ChordGuide;
+function curGd(r){ return r.chordSrc==='inst' ? (r.gdInst||r.gd) : r.gd; }
+function makeGuide(r){
+  var gd=curGd(r); if(!gd || !GD){ r.guide=null; return; }
+  var k=JSON.stringify([r.gset||{}, r.chordSrc==='inst'&&!!r.gdInst]); if(r.guide && r._gk===k) return;
+  try{ r.guide=GD.run(gd, r.gset||{}); }catch(e){ r.guide=null; if(window.console) console.warn(e); } r._gk=k;
+}
+function noteN(t){ return CE.chordNameGreek({root:((t%12)+12)%12, type:'maj'}, flatsFor(state.trans)).split(' ')[0]; }
+function guideKey(g){ return noteN(g.ton+state.trans)+' '+LG(GD.DR[g.dr].g.toLowerCase(), GD.DR[g.dr].e.toLowerCase()); }
+function fillSel(id, opts, val){ $(id).innerHTML=opts.map(function(o){ return '<option value="'+o[0]+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>'; }).join(''); }
+function paintGuide(){
+  var r=state.res, on=state.level==='guide' && !!r; $('#guideBox').classList.toggle('hidden', !on); $('#sheetHint').classList.toggle('hidden', on); if(!on || !GD) return;
+  var q=r.gset||{}, g=r.guide, au=LG('Αυτόματα','Automatic'), L=LG('g','e');
+  fillSel('#gRh', [['', au+(g&&!q.rh?': '+GD.RH[g.rh][L]:'')]].concat(Object.keys(GD.RH).map(function(k){ return [k, GD.RH[k][L]]; })), q.rh||'');
+  fillSel('#gDr', [['', au+(g&&!q.dr?': '+GD.DR[g.dr][L]:'')]].concat(Object.keys(GD.DR).map(function(k){ return [k, GD.DR[k][L]]; })), q.dr||'');
+  var notes=[]; for(var t=0;t<12;t++) notes.push([t, noteN(t+state.trans)]);
+  fillSel('#gTo', [['', au+(g&&(q.ton==null||q.ton==='')?': '+noteN(g.ton+state.trans):'')]].concat(notes), q.ton==null?'':q.ton);
+  fillSel('#gMu', [[1,LG('Όπως βρέθηκε','As found')],[.5,LG('Μισό','Half')],[2,LG('Διπλό','Double')]], q.mul||1);
+  $('#gSv').textContent=(q.shift>0?'+':'')+(q.shift||0);
+  ['#gRh','#gDr','#gTo','#gMu','#gSm','#gSp'].forEach(function(x){ $(x).disabled=!g; });
+  $('#gAgain').classList.toggle('hidden', !!g || !state.signal);
+  $('#gMsg').textContent = g ? (q.rh ? '' : LG('Διάλεξε εσύ τον ρυθμό, αν τον ξέρεις: βοηθάει πολύ.','Choose the rhythm yourself if you know it: it helps a lot.'))
+    : LG('Αυτό το τραγούδι αναλύθηκε με την παλιά έκδοση. Βάλ’ το ξανά για να δουλέψει ο οδηγός.','This song was analysed with the older version. Load it again to use the guide.');
+}
+function setGuide(k,v){
+  var r=state.res; if(!r) return; r.gset=r.gset||{};
+  if(v===''||v==null||(k==='mul'&&+v===1)||(k==='shift'&&!v)) delete r.gset[k]; else r.gset[k]=v;
+  if(k==='rh'||k==='mul') delete r.gset.shift;
+  applyLevel(); updateNote(); renderAll();
+  var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title) x.gset=r.gset; }); store('ak-hist',h);
+}
+$('#gRh').onchange=function(){ setGuide('rh', this.value); };
+$('#gDr').onchange=function(){ setGuide('dr', this.value); };
+$('#gTo').onchange=function(){ setGuide('ton', this.value===''?'':+this.value); };
+$('#gMu').onchange=function(){ setGuide('mul', +this.value); };
+$('#gSm').onclick=function(){ setGuide('shift', ((state.res.gset||{}).shift||0)-1); };
+$('#gSp').onclick=function(){ setGuide('shift', ((state.res.gset||{}).shift||0)+1); };
+$('#gAgain').onclick=function(){ if(state.signal) runAnalysis(state.signal, 22050, state.title); };
+function renderBars(){
+  var g=state.res.guide, sh=$('#sheet'); sh.className='bars';
+  var cnt=document.createElement('div'); cnt.className='barcnt'; cnt.style.gridColumn='1/-1';
+  cnt.textContent=GD.RH[g.rh][LG('g','e')]+LG(' — μετράς ',' — count ')+GD.RH[g.rh].c; sh.appendChild(cnt);
+  g.bars.forEach(function(b,i){
+    var d=document.createElement('button'); d.className='barc'; d.dataset.b=i;
+    d.innerHTML='<small>'+(i+1)+' · '+fmt(b.start)+'</small><span>'+b.c.map(function(c){ var p=played(c.chord); return '<b style="background:'+colorOf(p)+';color:'+inkOf(p)+'">'+esc(c.chord?nameP(c.chord):'—')+'</b>'; }).join('')+'</span>';
+    d.onclick=function(){ if(audio.src){ audio.currentTime=b.start+0.01; if(audio.paused) playPause(); } };
+    sh.appendChild(d);
+  });
+}
+var lastBar=-1;
+function followBar(){
+  var r=state.res; if(!r || r.level!=='guide' || !audio.src) return;
+  var t=nowT(), B=r.guide.bars, i=-1; for(var q=0;q<B.length;q++) if(t>=B[q].start && t<B[q].end){ i=q; break; }
+  if(i===lastBar) return; lastBar=i;
+  document.querySelectorAll('.barc.cur').forEach(function(e){ e.classList.remove('cur'); });
+  var el=document.querySelector('.barc[data-b="'+i+'"]'); if(!el) return; el.classList.add('cur');
+  var pn=$('#p-sheet'); if(curTab==='sheet' && pn.scrollHeight>pn.clientHeight+4){ var a=el.getBoundingClientRect(), c=pn.getBoundingClientRect(); if(a.top<c.top || a.bottom>c.bottom-40) pn.scrollTop+=a.top-c.top-60; }
 }
 function setMode(level){
   if(level===state.level) return;
   state.level=level; store('ak-level', level);
   if(state.res && !$('#results').classList.contains('hidden')){ applyLevel(); updateNote(); renderAll(); }
-  paintMode();
+  paintMode(); if(level==='guide' && state.res && state.res.guide && !$('#results').classList.contains('hidden')) { setTab('sheet'); if(window.innerWidth<=900) setTimeout(function(){ $('#tabs').scrollIntoView({block:'start'}); },30); } setTimeout(fitScreen,0);
 }
 document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach(function(b){ b.onclick=function(){ setMode(b.dataset.m); }; });
 paintMode();
@@ -2208,7 +2498,7 @@ function hideToast(){ $('#toast').classList.add('hidden'); }
 function saveHist(res, title){
   var h=load('ak-hist', []), old=null;
   h=h.filter(function(x){ if(x.title===title){ old=old||x; return false; } return true; });
-  var it={title:title, date:Date.now(), levels:res.levels, levelsMix:res.levelsMix, levelsInst:res.levelsInst, chordSrc:res.chordSrc, key:res.key, flats:res.flats, duration:res.duration, bpm:res.bpm, tuning:res.tuning, beats:res.beats};
+  var it={title:title, date:Date.now(), levels:res.levels, levelsMix:res.levelsMix, levelsInst:res.levelsInst, chordSrc:res.chordSrc, key:res.key0||res.key, gd:res.gd, gdInst:res.gdInst, gset:res.gset, flats:res.flats, duration:res.duration, bpm:res.bpm, tuning:res.tuning, beats:res.beats};
   if(res.melody) it.melody=res.melody;
   h.unshift(it);
   if(h.length>30) h.length=30;
@@ -2354,7 +2644,7 @@ function openResult(res, url, fromHist){
   lyrMode='view';
   $('#capoMsg').textContent='';
   $('#playBtn').textContent='▶';
-  show('results'); renderAll(); paintMode(); paintStems(); fitScreen(); melSrc='mix'; paintPlay(); var tt=$('#tabTime'); if(tt) tt.textContent='0:00';
+  show('results'); renderAll(); paintMode(); if(res.level==='guide') setTab('sheet'); paintStems(); fitScreen(); melSrc='mix'; paintPlay(); var tt=$('#tabTime'); if(tt) tt.textContent='0:00';
 }
 function updateNote(){
   var res=state.res;
@@ -2364,10 +2654,10 @@ function renderAll(){
   var res=state.res; if(!res) return;
   $('#capoV').textContent=state.capo; $('#trV').textContent=(state.trans>0?'+':'')+state.trans;
   var kflat=flatsFor(state.trans);
-  $('#resKey').textContent=CE.keyName({tonic:((res.key.tonic+state.trans)%12+12)%12, mode:res.key.mode}, kflat);
+  $('#resKey').textContent=res.level==='guide' ? guideKey(res.guide) : CE.keyName({tonic:((res.key.tonic+state.trans)%12+12)%12, mode:res.key.mode}, kflat);
   // sheet
-  var sh=$('#sheet'); sh.innerHTML='';
-  res.segments.forEach(function(s,i){
+  var sh=$('#sheet'); sh.innerHTML=''; sh.className='sheet'; lastBar=-1;
+  if(res.level==='guide'){ renderBars(); paintGuide(); } else res.segments.forEach(function(s,i){
     if(!s.chord && s.end-s.start<1.5) return;
     var d=document.createElement('div'); d.className='tile'+(s.chord?'':' none'); d.dataset.i=i;
     var p=played(s.chord);
@@ -2391,7 +2681,7 @@ var lastIdx=-2;
 function segAt(t){ var sg=state.res.segments; for(var i=0;i<sg.length;i++) if(t>=sg[i].start && t<sg[i].end) return i; return -1; }
 function updateNow(force){
   if(!state.res) return;
-  followLyrics(force); followMelody(force);
+  followLyrics(force); followMelody(force); followBar();
   var t=audio.src?nowT():0, i=segAt(t);
   if(i===lastIdx && !force) return; lastIdx=i;
   var sg=state.res.segments, s=sg[i], box=$('#nowChord');
@@ -2465,7 +2755,7 @@ $('#saveBtn').onclick=function(){
   if(state.trans) lines.push(LG('Αλλαγή τόνου: ','Key shift: ')+(state.trans>0?'+':'')+state.trans);
   lines.push('');
   var seq=[]; r.segments.forEach(function(s){ if(s.chord){ lines.push(fmt(s.start)+'   '+nameP(s.chord)); seq.push(nameP(s.chord)); } });
-  lines.push(''); lines.push(LG('Σε μια γραμμή: ','In one line: ')+seq.join(' | '));
+  lines.push(''); lines.push(LG('Σε μια γραμμή: ','In one line: ')+(r.level==='guide' ? r.guide.bars.map(function(b){ return b.c.map(function(c){ return c.chord?nameP(c.chord):'—'; }).join(' '); }).join(' | ') : seq.join(' | ')));
   if(state.res.melody){ lines.push(''); lines.push(LG('— Νότες (σόλο / μελωδία) —','— Notes (solo / melody) —')); var ln=[]; guitarNotes().forEach(function(n){ ln.push(noteNameGr(n.m, flatsFor(state.trans))+(n.tab?'('+LG(['1η','2η','3η','4η','5η','6η'][n.tab.si]+' χορδή, ',['1st','2nd','3rd','4th','5th','6th'][n.tab.si]+' string, ')+n.tab.f+')':'')); }); for(var q=0;q<ln.length;q+=8) lines.push(ln.slice(q,q+8).join('  ')); }
   var lt=lyricsText(); if(lt){ lines.push(''); lines.push(LG('— Στίχοι με συγχορδίες —','— Lyrics with chords —')); lines.push(''); lines.push(lt); }
   var blob=new Blob(['﻿'+lines.join('\n')],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
@@ -2661,7 +2951,7 @@ function setChordSrc(k){
   var apply=function(){
     r.levels = k==='inst' ? r.levelsInst : r.levelsMix; r.chordSrc=k;
     applyLevel(); updateNote(); renderAll(); paintMode(); paintStems();
-    var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title){ x.levels=r.levels; x.levelsMix=r.levelsMix; x.levelsInst=r.levelsInst; x.chordSrc=k; } }); store('ak-hist',h);
+    var h=load('ak-hist',[]); h.forEach(function(x){ if(x.title===r.title){ x.levels=r.levels; x.levelsMix=r.levelsMix; x.levelsInst=r.levelsInst; x.gdInst=r.gdInst; x.chordSrc=k; } }); store('ak-hist',h);
   };
   if(k==='mix' || r.levelsInst){ apply(); $('#srcMsg').textContent=''; return; }
   $('#srcMsg').textContent=LG('Ξεχωρίζω τα όργανα… 0%','Separating the instruments… 0%');
@@ -2672,7 +2962,7 @@ function setChordSrc(k){
     if(!v){ $('#srcMsg').textContent=LG('Δεν μπόρεσα να ξεχωρίσω τα όργανα.','I could not separate the instruments.'); return; }
     $('#srcMsg').textContent=LG('Η τεχνητή νοημοσύνη ακούει μόνο τα όργανα…','The AI is listening to the instruments only…');
     return loadScript('btc-model.js').then(function(){ return window.ChordAI.analyze(v.inst, {level:state.level, onProgress:function(p){ $('#srcMsg').textContent=LG('Η τεχνητή νοημοσύνη ακούει μόνο τα όργανα… ','The AI is listening to the instruments only… ')+Math.round(p*100)+'%'; }}); })
-      .then(function(res2){ r.levelsInst=res2.levels; $('#srcMsg').textContent=''; apply(); });
+      .then(function(res2){ r.levelsInst=res2.levels; r.gdInst=res2.gd; r.guide=null; $('#srcMsg').textContent=''; apply(); });
   }).catch(function(){ $('#srcMsg').textContent=LG('Κάτι πήγε στραβά.','Something went wrong.'); });
 }
 document.querySelectorAll('#srcSeg button').forEach(function(b){ b.onclick=function(){ setChordSrc(b.dataset.k); }; });
