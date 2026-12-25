@@ -3,7 +3,7 @@
   if (window.__ypografiCSM) return;
   window.__ypografiCSM = true;
 
-  var onoma = "Christos S Magides";
+  var onoma = "Χρίστος";
   var etos = "2026";
 
   /* [κουμπί, θέμα μηνύματος, αρχή μηνύματος] */
