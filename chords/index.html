@@ -2,10 +2,11 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<script>/* 27-12-2026: ανοίγει στα ελληνικά. Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα. Αλλού: κρατά τη γλώσσα που διάλεξε ο ίδιος ο επισκέπτης */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'ak-lang':'el'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home||localStorage.getItem(k)===null)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Συγχορδίες · Chords</title>
 <script>/* 13-10-2026: γλώσσα επισκέπτη / visitor's language (ΕΛ-EN) */
-window.KLANG=(function(){try{var v=localStorage.getItem('ak-lang');if(v==='el'||v==='en')return v;}catch(e){}return /^el/i.test(navigator.language||'el')?'el':'en';})();
+window.KLANG=(function(){try{var v=localStorage.getItem('ak-lang');if(v==='el'||v==='en')return v;}catch(e){}return 'el';})();
 window.LG=function(el,en){return window.KLANG==='en'?en:el;};
 document.documentElement.lang=window.KLANG;
 if(window.KLANG==='en')document.title='Chords';</script>
